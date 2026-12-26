@@ -4445,15 +4445,8 @@ async function seedShowcase(){if(DB.showcaseDone)return;DB.showcaseDone=true;if(
  t.customers.push({id:uid(),name:'Elif Kaya',email:DEMO_CUST.email,phone:'0533 222 33 44',idno:DEMO_CUST.idno,pass:await phash(DEMO_CUST.pass),created:Date.now(),addresses:[{id:uid(),name:'Ev',il:'İstanbul',ilce:'Kadıköy',adres:'Caferağa Mah. Moda Cad. No:12 D:3'}],favs:[],iys:false});
  save();render()}
 if(!sbOn())seedShowcase();
-/* giriş sayfasına deneme bilgisi + şifresiz mağazalar için "şifre oluştur" */
-{const vl=vLogin;vLogin=function(){let h=vl();const sc=Object.values(DB.tenants).find(t=>t.showcase);if(!sc||(ui.lm||'giris')!=='giris')return h;
- return h.replace('<form data-form="ologin" class="authf">','<form data-form="ologin" class="authf"><div class="demohint"><b>Hemen denemek için örnek mağaza</b><span>E-posta: <code>'+DEMO_OWNER.email+'</code> · Şifre: <code>'+DEMO_OWNER.pass+'</code></span><button type="button" class="lk" data-act="demofill">Bilgileri doldur</button></div>')}}
-A.demofill=()=>{const f=$('form[data-form=ologin]');f.elements.id.value=DEMO_OWNER.email;f.elements.pass.value=DEMO_OWNER.pass};
 {const fl=F.ologin;F.ologin=async f=>{await fl(f);const b=$('#olerr');if(b&&/henüz şifre belirlenmemiş/.test(b.textContent))b.innerHTML='<div>Bu mağaza için henüz panel şifresi oluşturulmamış (eski sürümde açılmış olabilir). <button type="button" class="lk" data-act="oforgot2">Şimdi şifre oluştur</button></div>'}}
 A.oforgot2=()=>{const q=$('form[data-form=ologin]').elements.id.value;ui.fp={st:1};openFP();const i=$('form[data-form=fp1] input[name=id]');if(i){i.value=q}};
-/* vitrinde örnek mağaza için müşteri deneme bilgisi */
-{const oa=openAuth;openAuth=function(mode){oa(mode);const t=T();if(!t.showcase||(mode||'giris')!=='giris')return;const f=$('.dlg form[data-form=login]');if(f)f.insertAdjacentHTML('afterbegin',`<div class="demohint"><b>Deneme müşterisi</b><span><code>${DEMO_CUST.email}</code> veya T.C. <code>${DEMO_CUST.idno}</code> · Şifre <code>${DEMO_CUST.pass}</code></span><button type="button" class="lk" data-act="cdemofill">Bilgileri doldur</button></div>`)}}
-A.cdemofill=()=>{const f=$('.dlg form[data-form=login]');f.elements.email.value=DEMO_CUST.email;f.elements.pass.value=DEMO_CUST.pass};
 /* süper yönetici: açık logo, bilgi notu, şifre sıfırlama (prototip) */
 {const sl=saLogin;saLogin=function(){const S=DB.sa||{};let h=sl().replace(brand(),brand('light'));
  if(!S.pass)h=h.replace('<form data-form="sasetup"','<div class="note sm">Bu sayfayı bu tarayıcıda ilk kez açtığınız için şifre belirlemeniz gerekiyor. Veriler tarayıcıda ve bağlantıya özel saklanır; önceki bir bağlantıda belirlediğiniz şifre burada geçerli değildir.</div><form data-form="sasetup"');
@@ -5126,7 +5119,7 @@ if(!sbOn()){A.renew=()=>A.buynow(`${T().plan.id}|${T().plan.cycle}`);{const pl=A
 /* demo modu: ?demo=1 → Supabase'e dokunmadan örnek mağaza ve hesaplarla tarayıcıda çalışır */
 {const r0=render;render=function(){const x=r0.apply(this,arguments);
  if(DEMO&&!document.getElementById('demobar')){const d=document.createElement('div');d.id='demobar';d.className='demobar';d.innerHTML=`<span><b>Demo modu:</b> örnek verilerle çalışır, yaptığınız değişiklikler yalnızca bu tarayıcıda kalır.</span><a href="${location.pathname}">Gerçek siteye dön</a>`;document.body.insertBefore(d,document.body.firstChild)}
- if(sbOn()&&view()==='giris'){const f=document.querySelector('form[data-form=ologin]');if(f&&!f.querySelector('.demohint')){f.insertAdjacentHTML('afterbegin',`<div class="demohint sbdemo"><b>Örnek mağazayı incelemek ister misiniz?</b><span>Demo modunda hazır ürün, sipariş ve kampanyalarla paneli gezebilirsiniz; gerçek sisteme kayıt yapılmaz.</span><a class="lk" href="${location.pathname}?demo=1#giris">Demo modunu aç</a></div>`)}}
+ if(sbOn()&&view()==='giris'){const f=document.querySelector('form[data-form=ologin]');if(f&&!f.querySelector('.demohint')){f.insertAdjacentHTML('afterbegin',`<div class="demohint sbdemo"><b>Mağazanızı ücretsiz deneyin!</b><a class="btn pri" style="display:inline-block;margin-top:12px" href="#kayit">${trialDays()} Gün Ücretsiz Deneme Hesabı Oluştur</a></div>`)}}
  return x}}
 /* ================= v15: Supabase ücretsiz plan tasarrufu (küçük resimler, kullanılmayan dosya temizliği, vitrin önbelleği, kullanım göstergesi) ================= */
 /* liste/kart görünümünde küçük resim (≈480px) kullan; ürün sayfası büyük görseli kullanır */
