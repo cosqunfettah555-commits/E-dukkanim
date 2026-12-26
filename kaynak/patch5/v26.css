@@ -1,0 +1,5 @@
+/* ===== v26: adım göstergeleri — sipariş sayfasının .done kuralı adımları etkilemesin ===== */
+.wsteps li>span,.dwz-p li>span{box-sizing:border-box;line-height:1;flex:none}
+.wsteps li>span .ic,.dwz-p li>span .ic{display:block;margin:0}
+.dwz-p li{white-space:nowrap}
+.dwz-p li b{font-weight:600}

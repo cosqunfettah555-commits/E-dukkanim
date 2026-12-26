@@ -1,0 +1,22 @@
+P='/home/claude/tezgah.html';s=open(P,encoding='utf-8').read()
+def rep(a,b,n=1):
+    global s
+    c=s.count(a);assert c==n,(c,a[:90]);s=s.replace(a,b)
+rep("const planOf=t=>","let planOf=t=>")
+rep("const themeOwned=(t,id)=>","let themeOwned=(t,id)=>")
+import re
+s=re.sub(r'\bpl\.m\*10\b','yr(pl)',s); s=re.sub(r'\bp\.m\*10\b','yr(p)',s)
+rep("['sirket','Şirket bilgileri ve sözleşmeler',IC.doc]];","['paketler','Paketler ve fiyatlar',IC.ticket||IC.box],['odeme','Ödeme altyapısı',IC.card||IC.bank],['sirket','Şirket bilgileri ve sözleşmeler',IC.doc]];")
+rep("const V={genel:saGenel,magazalar:saStores,finans:saFinance,destek:saTickets,sirket:saCompany};","const V={genel:saGenel,magazalar:saStores,finans:saFinance,destek:saTickets,sirket:saCompany,paketler:saPlans,odeme:saPay};")
+s=s.replace('edukkanim.com','e-dukkanim.com')
+rep("const tabs=[['genel','Genel Bakış',IC.home],","const tabs=[['genel','Genel Bakış',IC.home],['raporlar','Raporlar',IC.chart||IC.spark||IC.doc],")
+rep("function yr(p){return p.y||yr(p)}","function yr(p){return p.y||p.m*10}")
+rep(".done{max-width:720px;margin:0 auto;padding:40px 16px 60px;display:grid;gap:16px}",".done:not(li){max-width:720px;margin:0 auto;padding:40px 16px 60px;display:grid;gap:16px}")
+rep("<script>\n/* ===== e-dukkanim.com AYARLAR","<script>window.EDK_H0=location.hash;if(/^https?:$/.test(location.protocol)&&!/claude|claudeusercontent|localhost|127\\.0\\.0\\.1/.test(location.hostname))document.write('<script src=\"/config.js\"><\\/script>')</script>\n<script>\n/* ===== e-dukkanim.com AYARLAR")
+rep("const V={genel:tGenel,","const V={raporlar:tRapor,genel:tGenel,")
+v=open('/home/claude/patch5/v14.js',encoding='utf-8').read()+open('/home/claude/patch5/v15.js',encoding='utf-8').read()+open('/home/claude/patch5/v16.js',encoding='utf-8').read()+open('/home/claude/patch5/v17.js',encoding='utf-8').read()+open('/home/claude/patch5/v18.js',encoding='utf-8').read()+open('/home/claude/patch5/v19.js',encoding='utf-8').read()+open('/home/claude/patch5/v20.js',encoding='utf-8').read()+open('/home/claude/patch5/v21.js',encoding='utf-8').read()+open('/home/claude/patch5/v22.js',encoding='utf-8').read()+open('/home/claude/patch5/v24.js',encoding='utf-8').read()+open('/home/claude/patch5/v25.js',encoding='utf-8').read()+open('/home/claude/patch5/v26.js',encoding='utf-8').read()+open('/home/claude/patch5/trgeo.js',encoding='utf-8').read()+open('/home/claude/patch5/v27.js',encoding='utf-8').read()
+rep("/* ---------- events ---------- */",v+"/* ---------- events ---------- */")
+c=open('/home/claude/patch5/v14.css',encoding='utf-8').read()+open('/home/claude/patch5/v16.css',encoding='utf-8').read()+open('/home/claude/patch5/v17.css',encoding='utf-8').read()+open('/home/claude/patch5/v18.css',encoding='utf-8').read()+open('/home/claude/patch5/v19.css',encoding='utf-8').read()+open('/home/claude/patch5/v20.css',encoding='utf-8').read()+open('/home/claude/patch5/v21.css',encoding='utf-8').read()+open('/home/claude/patch5/v22.css',encoding='utf-8').read()+open('/home/claude/patch5/v24.css',encoding='utf-8').read()+open('/home/claude/patch5/v25.css',encoding='utf-8').read()+open('/home/claude/patch5/v26.css',encoding='utf-8').read()+open('/home/claude/patch5/v27.css',encoding='utf-8').read()
+rep("</style><script>new MutationObserver",c+"</style><script>new MutationObserver")
+rep('<style>','<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Sora:wght@400;600;700&family=Manrope:wght@400;600;700;800&family=Rubik:wght@400;500;700&family=Work+Sans:wght@400;600;700&family=DM+Sans:wght@400;500;700&family=Oswald:wght@500;600;700&family=Montserrat:wght@500;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">\n<style>',1)
+open(P,'w',encoding='utf-8').write(s);print('ok14')

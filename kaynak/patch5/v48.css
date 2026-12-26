@@ -1,0 +1,5 @@
+/* v48 · üyelik onay ve doğrulama kodu pencereleri (v47 ile aynı) */
+.j47-legal{max-height:38vh;overflow:auto;border:1px solid rgba(127,127,127,.28);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.55;background:rgba(127,127,127,.06)}
+.j47-legal .legal p{margin:0 0 8px}
+.j47 .opt{display:flex;gap:8px;align-items:flex-start}
+@media (max-width:560px){.j47-legal{max-height:32vh}}
