@@ -1,0 +1,20 @@
+# Supabase / SQL / Edge Function değişikliklerini PR'da görünür kılar. Hiçbir şeyi uygulamaz, hiçbir secret kullanmaz.
+name: Supabase değişikliği uyarısı
+on:
+  pull_request:
+    paths: ['supabase/**']
+permissions:
+  contents: read
+jobs:
+  uyari:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Değişen Supabase dosyaları
+        run: |
+          git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- supabase/ > degisen.txt || true
+          { echo "### ⚠️ Supabase değişikliği — otomatik yayınlanmaz"
+            echo "Bu dosyalar birleştirilince canlıya **gitmez**; veritabanı ve Edge Function'lar ayrı onayla, elle uygulanır."
+            echo; sed 's/^/- `/; s/$/`/' degisen.txt; } >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning::supabase/ değişikliği: $(wc -l < degisen.txt) dosya — ayrı onay gerekir"
