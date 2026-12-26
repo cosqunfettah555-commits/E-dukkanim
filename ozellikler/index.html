@@ -5110,7 +5110,7 @@ if(!sbOn()){A.renew=()=>A.buynow(`${T().plan.id}|${T().plan.cycle}`);{const pl=A
 /* demo modu: ?demo=1 → Supabase'e dokunmadan örnek mağaza ve hesaplarla tarayıcıda çalışır */
 {const r0=render;render=function(){const x=r0.apply(this,arguments);
  if(DEMO&&!document.getElementById('demobar')){const d=document.createElement('div');d.id='demobar';d.className='demobar';d.innerHTML=`<span><b>Demo modu:</b> örnek verilerle çalışır, yaptığınız değişiklikler yalnızca bu tarayıcıda kalır.</span><a href="${location.pathname}">Gerçek siteye dön</a>`;document.body.insertBefore(d,document.body.firstChild)}
- if(sbOn()&&view()==='giris'){const f=document.querySelector('form[data-form=ologin]');if(f&&!f.querySelector('.demohint')){f.insertAdjacentHTML('afterbegin',`<div class="demohint sbdemo"><b>Mağazanızı ücretsiz deneyin!</b><a class="btn pri" style="display:inline-block;margin-top:12px" href="#kayit">7 Gün Ücretsiz Deneme Hesabı Oluştur</a></div>`)}}
+ if(sbOn()&&view()==='giris'){const f=document.querySelector('form[data-form=ologin]');if(f&&!f.querySelector('.demohint')){f.insertAdjacentHTML('afterbegin',`<div class="demohint sbdemo"><b>Mağazanızı ücretsiz deneyin!</b><a class="btn pri" style="display:inline-block;margin-top:12px" href="#kayit">${trialDays()} Gün Ücretsiz Deneme Hesabı Oluştur</a></div>`)}}
  return x}}
 /* ================= v15: Supabase ücretsiz plan tasarrufu (küçük resimler, kullanılmayan dosya temizliği, vitrin önbelleği, kullanım göstergesi) ================= */
 /* liste/kart görünümünde küçük resim (≈480px) kullan; ürün sayfası büyük görseli kullanır */
