@@ -1,0 +1,95 @@
+/* ===== v39 · vergi levhası, görsel seçici, destek simgesi ===== */
+.tax39-drop{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1.5px dashed var(--l2,#d7dce3);border-radius:14px;cursor:pointer;background:var(--bg2,#f7f9fc);transition:border-color .2s,background .2s;position:relative}
+.tax39-drop:hover,.tax39-drop:focus-within{border-color:var(--brand,#1f6feb);background:#fff}
+.tax39-drop.ok{border-style:solid;border-color:#16a34a55;background:#f0fdf4}
+.tax39-drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.tax39-ic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#fff;box-shadow:0 1px 3px #0001;color:var(--brand,#1f6feb)}
+.tax39-drop.ok .tax39-ic{color:#16a34a}.tax39-ic .ic{width:24px;height:24px}
+.tax39-tx{display:grid;gap:2px}.tax39-tx small{color:var(--mut,#6b7280)}
+.wcoff .tax39-drop{pointer-events:none;opacity:.55}
+.tax39-row{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.tax39-row>.ic{width:20px;height:20px;color:#dc2626;flex:none}
+.tax39-row label.btn,.tax39-warn label.btn{cursor:pointer}
+.tax39-warn{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:12px 14px}
+.tax39-warn span{display:flex;align-items:center;gap:8px}.tax39-warn .ic{width:20px;height:20px;flex:none}
+.inv39{margin-top:14px}.inv39 h4{display:flex;align-items:center;gap:6px}.inv39 h4 .ic{width:18px;height:18px}
+.tax39-adm{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--l2,#e6e8ec)}
+.imgp39-box{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--l2,#e3e6eb);border-radius:12px;background:var(--bg2,#f8fafc)}
+.imgp39-box img,.imgp39-ph{width:92px;height:68px;border-radius:9px;object-fit:cover;flex:none;background:#eef1f5;display:grid;place-items:center;color:#94a3b8}
+.imgp39-ph .ic{width:26px;height:26px}
+.imgp39-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.imgp39-act small{flex-basis:100%}
+.imgp39-act label.btn{cursor:pointer}.imgp39-act .ic{width:16px;height:16px}
+.imgp39-url{margin-top:6px}.imgp39-url summary{cursor:pointer;font-size:.82rem;color:var(--mut,#6b7280)}.imgp39-url input{margin-top:6px;width:100%}
+.empty.sup39{display:grid;justify-items:center;gap:12px;text-align:center}
+.sup39-ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--brand,#1f6feb) 12%,#fff);color:var(--brand,#1f6feb)}
+.empty.sup39 .sup39-ic .ic{width:30px!important;height:30px!important;margin:0!important;display:block;opacity:1}
+.empty.sup39 p{margin:0;line-height:1.5}
+
+/* ===== v39 · flex (premium) temalar: modern ve animasyonlu ===== */
+.sf.fx39{--fxe:cubic-bezier(.2,.8,.2,1);--fxsh:0 18px 40px -18px color-mix(in srgb,var(--p) 45%,transparent)}
+.sf.fx39 .hd{transition:box-shadow .35s var(--fxe),background .35s,backdrop-filter .35s}
+.sf.fx39.hd-glass .hd.fx39-sc{box-shadow:0 10px 30px -18px #0007;backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);background:color-mix(in srgb,var(--cb) 82%,transparent)}
+.sf.fx39 .ann{background:linear-gradient(90deg,var(--p),color-mix(in srgb,var(--p) 55%,#7c3aed),var(--p));background-size:200% 100%;animation:fx39ann 9s linear infinite}
+@keyframes fx39ann{to{background-position:-200% 0}}
+/* kapak / slider */
+.sf.fx39 .sl{overflow:hidden;isolation:isolate}
+.sf.fx39 .sl .slide{position:relative}
+.sf.fx39 .sl .slide::after{content:"";position:absolute;inset:-40%;background:radial-gradient(closest-side,color-mix(in srgb,var(--p) 40%,transparent),transparent 70%);opacity:.55;animation:fx39blob 14s ease-in-out infinite alternate;pointer-events:none;z-index:0;mix-blend-mode:screen}
+.sf.fx39 .sl .slide>*{position:relative;z-index:1}
+@keyframes fx39blob{0%{transform:translate(-18%,-10%) scale(.9)}50%{transform:translate(12%,8%) scale(1.1)}100%{transform:translate(-4%,14%) scale(1)}}
+.sf.fx39 .sl .slide h1,.sf.fx39 .sl .slide h2{animation:fx39up .9s var(--fxe) both}
+.sf.fx39 .sl .slide p{animation:fx39up .9s .12s var(--fxe) both}
+.sf.fx39 .sl .slide button,.sf.fx39 .sl .slide .btn{animation:fx39up .9s .24s var(--fxe) both}
+.sf.fx39 .sl .bnart{animation:fx39float 7s ease-in-out infinite}
+.sf.fx39 .sl .bnart>*{transition:transform .6s var(--fxe)}
+.sf.fx39 .sl:hover .bnart>*:nth-child(1){transform:rotate(-6deg) translateY(-6px)}
+.sf.fx39 .sl:hover .bnart>*:nth-child(3){transform:rotate(6deg) translateY(-6px)}
+.sf.fx39 .sl img{animation:fx39kb 18s ease-in-out infinite alternate}
+@keyframes fx39up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fx39float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes fx39kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.sf.fx39 .dots button.on i{animation:fx39dot 5s linear}
+/* bölüm başlıkları */
+.sf.fx39 .rh h3,.sf.fx39 .rh h2{position:relative;padding-bottom:6px}
+.sf.fx39 .rh h3::after,.sf.fx39 .rh h2::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;border-radius:3px;background:linear-gradient(90deg,var(--p),color-mix(in srgb,var(--p) 30%,#f472b6));transition:width .9s .15s var(--fxe)}
+.sf.fx39 .rh.in h3::after,.sf.fx39 .rh.in h2::after,.sf.fx39 .row-s.in .rh h3::after{width:56px}
+/* ürün kartları */
+.sf.fx39 .pc{transition:transform .45s var(--fxe),box-shadow .45s var(--fxe),border-color .3s;will-change:transform}
+.sf.fx39 .pc:hover{transform:translateY(-6px);box-shadow:var(--fxsh);border-color:color-mix(in srgb,var(--p) 35%,var(--l2))}
+.sf.fx39 .pc .pim,.sf.fx39 .pc .pimg{overflow:hidden}
+.sf.fx39 .pc .pim>*,.sf.fx39 .pc .pimg>*,.sf.fx39 .pc .pim img{transition:transform .8s var(--fxe)}
+.sf.fx39 .pc:hover .pim>*,.sf.fx39 .pc:hover .pimg>*,.sf.fx39 .pc:hover .pim img{transform:scale(1.07)}
+.sf.fx39 .pc .fav{transition:transform .3s var(--fxe)}.sf.fx39 .pc .fav:hover{transform:scale(1.15)}
+.sf.fx39 .pc .fav.on{animation:fx39pop .45s var(--fxe)}
+@keyframes fx39pop{40%{transform:scale(1.35)}}
+.sf.fx39 .pbtn,.sf.fx39 .slide button{position:relative;overflow:hidden}
+.sf.fx39 .pbtn::after,.sf.fx39 .slide button::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,#fff6,transparent);transform:skewX(-18deg);transition:left .7s var(--fxe);pointer-events:none}
+.sf.fx39 .pbtn:hover::after,.sf.fx39 .slide button:hover::after{left:140%}
+@media (hover:hover){.sf.fx39 .pc .qaddb{opacity:.0;transform:translateY(8px);transition:opacity .35s,transform .35s var(--fxe)}.sf.fx39 .pc:hover .qaddb,.sf.fx39 .pc:focus-within .qaddb{opacity:1;transform:none}}
+/* kategori menüsü */
+.sf.fx39 .cats>button,.sf.fx39 .cats .dd>button{position:relative;transition:color .25s}
+.sf.fx39 .cats>button:not(.on)::after,.sf.fx39 .cats .dd>button::after{content:"";position:absolute;left:14%;right:14%;bottom:4px;height:2px;border-radius:2px;background:var(--p);transform:scaleX(0);transition:transform .35s var(--fxe)}
+.sf.fx39 .cats>button:hover::after,.sf.fx39 .cats .dd:hover>button::after{transform:scaleX(1)}
+.sf.fx39 .ddm{animation:fx39up .3s var(--fxe)}
+/* banner ve diğer bölümler */
+.sf.fx39 .bns>*,.sf.fx39 .bn1{transition:transform .5s var(--fxe),box-shadow .5s}
+.sf.fx39 .bns>*:hover,.sf.fx39 .bn1:hover{transform:translateY(-4px) scale(1.01);box-shadow:var(--fxsh)}
+.sf.fx39 .ft{position:relative}
+.sf.fx39 .ft::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--p),transparent);opacity:.7}
+/* kaydırınca beliren içerik */
+.sf.fx39 .fx39-r{opacity:0;transform:translateY(26px);transition:opacity .8s var(--fxe),transform .8s var(--fxe);transition-delay:var(--d,0ms)}
+.sf.fx39 .fx39-r.in{opacity:1;transform:none}
+.sf.fx39 .sl.fx39-r{transform:scale(.985)}
+.sf.fx39 .sl.fx39-r.in{transform:none}
+/* tema karakterleri */
+.sf.fx39-devre .pc:hover,.sf.fx39-atlas .pc:hover,.sf.fx39-nova .pc:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--p) 60%,transparent),0 18px 44px -16px color-mix(in srgb,var(--p) 70%,transparent)}
+.sf.fx39-pirlanta .rh h3,.sf.fx39-kozetica .rh h3{background:linear-gradient(90deg,var(--tx),color-mix(in srgb,var(--p) 70%,#d4af37),var(--tx));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fx39shine 6s linear infinite}
+@keyframes fx39shine{to{background-position:200% center}}
+.sf.fx39-pinkin .pc,.sf.fx39-lavanta .pc{border-radius:calc(var(--r) + 6px)}
+.sf.fx39-zirve .pc:hover{transform:translateY(-6px) rotate(-.6deg)}
+.sf.fx39-aroma .sl .slide::after,.sf.fx39-recitta .sl .slide::after{background:radial-gradient(closest-side,#f59e0b55,transparent 70%)}
+.sf.fx39-mese .pc:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px #0006}
+.sf.fx39-pist .pc:hover .pim>*{transform:scale(1.07) translateX(4px)}
+@media (prefers-reduced-motion:reduce){
+ .sf.fx39 *,.sf.fx39 *::before,.sf.fx39 *::after{animation:none!important;transition:none!important}
+ .sf.fx39 .fx39-r{opacity:1!important;transform:none!important}
+}

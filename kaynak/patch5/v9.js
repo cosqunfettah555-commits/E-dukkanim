@@ -1,0 +1,23 @@
+/* ================= v9: hazır deneme hesapları, şifresiz eski mağazalar, SA şifre sıfırlama ================= */
+const DEMO_OWNER={email:'demo@edukkanim.com',pass:'Demo1234'},DEMO_CUST={email:'musteri@edukkanim.com',idno:'10000000146',pass:'Musteri123'};
+async function seedShowcase(){if(DB.showcaseDone)return;DB.showcaseDone=true;if(Object.values(DB.tenants).some(t=>t.showcase)){save();return}
+ const keep=DB.session;const W={type:'ltd',taxId:'4731285696',title:'Örnek Moda Tekstil Limited Şirketi',owner:'Ayşe Demir',office:'Kadıköy',address:'Caferağa Mah. Moda Cad. No:12 Kadıköy / İstanbul',mersis:genMersis(),email:DEMO_OWNER.email,phone:'0532 111 22 33',iban:fmtIban(genIban()),plan:'pro',cycle:'aylik',slug:'ornek-moda',doc:{name:'vergi-levhasi.pdf',code:''},ver:null};
+ const t=createTenant(W);DB.session=keep;t.showcase=true;t.domainSetup='sub';t.theme.logoText='Örnek Moda';t.owner={pass:await phash('own:'+DEMO_OWNER.pass),at:Date.now()};
+ t.customers.push({id:uid(),name:'Elif Kaya',email:DEMO_CUST.email,phone:'0533 222 33 44',idno:DEMO_CUST.idno,pass:await phash(DEMO_CUST.pass),created:Date.now(),addresses:[{id:uid(),name:'Ev',il:'İstanbul',ilce:'Kadıköy',adres:'Caferağa Mah. Moda Cad. No:12 D:3'}],favs:[],iys:false});
+ save();render()}
+seedShowcase();
+/* giriş sayfasına deneme bilgisi + şifresiz mağazalar için "şifre oluştur" */
+{const vl=vLogin;vLogin=function(){let h=vl();const sc=Object.values(DB.tenants).find(t=>t.showcase);if(!sc||(ui.lm||'giris')!=='giris')return h;
+ return h.replace('<form data-form="ologin" class="authf">','<form data-form="ologin" class="authf"><div class="demohint"><b>Hemen denemek için örnek mağaza</b><span>E-posta: <code>'+DEMO_OWNER.email+'</code> · Şifre: <code>'+DEMO_OWNER.pass+'</code></span><button type="button" class="lk" data-act="demofill">Bilgileri doldur</button></div>')}}
+A.demofill=()=>{const f=$('form[data-form=ologin]');f.elements.id.value=DEMO_OWNER.email;f.elements.pass.value=DEMO_OWNER.pass};
+{const fl=F.ologin;F.ologin=async f=>{await fl(f);const b=$('#olerr');if(b&&/henüz şifre belirlenmemiş/.test(b.textContent))b.innerHTML='<div>Bu mağaza için henüz panel şifresi oluşturulmamış (eski sürümde açılmış olabilir). <button type="button" class="lk" data-act="oforgot2">Şimdi şifre oluştur</button></div>'}}
+A.oforgot2=()=>{const q=$('form[data-form=ologin]').elements.id.value;ui.fp={st:1};openFP();const i=$('form[data-form=fp1] input[name=id]');if(i){i.value=q}};
+/* vitrinde örnek mağaza için müşteri deneme bilgisi */
+{const oa=openAuth;openAuth=function(mode){oa(mode);const t=T();if(!t.showcase||(mode||'giris')!=='giris')return;const f=$('.dlg form[data-form=login]');if(f)f.insertAdjacentHTML('afterbegin',`<div class="demohint"><b>Deneme müşterisi</b><span><code>${DEMO_CUST.email}</code> veya T.C. <code>${DEMO_CUST.idno}</code> · Şifre <code>${DEMO_CUST.pass}</code></span><button type="button" class="lk" data-act="cdemofill">Bilgileri doldur</button></div>`)}}
+A.cdemofill=()=>{const f=$('.dlg form[data-form=login]');f.elements.email.value=DEMO_CUST.email;f.elements.pass.value=DEMO_CUST.pass};
+/* süper yönetici: açık logo, bilgi notu, şifre sıfırlama (prototip) */
+{const sl=saLogin;saLogin=function(){const S=DB.sa||{};let h=sl().replace(brand(),brand('light'));
+ if(!S.pass)h=h.replace('<form data-form="sasetup"','<div class="note sm">Bu sayfayı bu tarayıcıda ilk kez açtığınız için şifre belirlemeniz gerekiyor. Veriler tarayıcıda ve bağlantıya özel saklanır; önceki bir bağlantıda belirlediğiniz şifre burada geçerli değildir.</div><form data-form="sasetup"');
+ else h=h.replace('<a class="lk sm" href="#home"','<button type="button" class="lk sm" data-act="sareset" style="justify-self:start">Şifremi unuttum</button><a class="lk sm" href="#home"');return h}}
+A.sareset=()=>openModal(`<div class="mh"><h3>Süper yönetici şifresini sıfırla</h3><button class="ib" data-act="close" aria-label="Kapat">${IC.x}</button></div><p class="sm">Prototipte şifre bu tarayıcıda saklandığı için sıfırlama doğrudan yapılır; mağazalar ve kayıtlar silinmez. Gerçek sistemde bu işlem e-posta/SMS doğrulamasıyla yapılır.</p><form data-form="sareset" style="display:grid;gap:12px"><label class="f"><span>Onaylamak için SIFIRLA yazın</span><input name="c" autocomplete="off" autofocus></label><div class="mf"><button type="button" class="btn ghost" data-act="close">Vazgeç</button><button class="btn pri">Şifreyi sıfırla</button></div></form>`);
+F.sareset=f=>{if(String(f.elements.c.value).trim().toLocaleUpperCase('tr-TR')!=='SIFIRLA'){toast('Onay metni hatalı.','err');return}DB.sa={...(DB.sa||{}),pass:null,lockUntil:0,fails:0};save();closeModal();render();toast('Şifre sıfırlandı; yeni şifre belirleyin.')};
