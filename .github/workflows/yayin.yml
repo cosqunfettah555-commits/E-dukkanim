@@ -1,0 +1,131 @@
+# e-dukkanim.com · Onaylı yayın
+# - Yalnızca main dalına birleştirilen değişiklikler yayınlanır (PR onayı = kod onayı).
+# - "canli" ortamı (Environment) korumalıdır: GitHub'da onay verilmeden sunucuya bağlanılmaz (bkz. deploy/KURULUM.md).
+# - Supabase, SQL ve Edge Function dosyaları (supabase/**) bu iş akışıyla ASLA yayınlanmaz.
+# - Sunucu erişim bilgileri yalnızca GitHub Secrets'ta durur; günlüklere yazılmaz.
+# - Ana şalter: YAYIN_ACIK değişkeni 'evet' olmadıkça yalnızca ön kontrol çalışır, sunucuya bağlanılmaz.
+name: Canlı yayın
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'supabase/**'
+      - 'kaynak/**'
+      - 'canli_gecis/**'
+      - '**/*.md'
+  workflow_dispatch:
+    inputs:
+      islem:
+        description: 'yayinla = main dalındaki sürümü yayınla · geri = son yedeğe dön'
+        type: choice
+        options: [yayinla, geri]
+        default: yayinla
+
+permissions:
+  contents: read
+
+concurrency:
+  group: canli-yayin
+  cancel-in-progress: false
+
+env:
+  EDK_SUPABASE_REF: mfubobxdbyhbuhgxfvav
+  ALAN_ADI: e-dukkanim.com
+
+jobs:
+  on-kontrol:
+    name: Yayın öncesi kontrol
+    if: github.event_name == 'push' || inputs.islem == 'yayinla'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Site dosyaları, canlı proje, gizli bilgi ve söz dizimi kontrolü
+        run: bash deploy/on_kontrol.sh paket
+      - name: Supabase değişikliği uyarısı
+        run: |
+          if git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" 2>/dev/null | grep -q '^supabase/'; then
+            echo "::warning::Bu birleştirmede supabase/ değişikliği var. Otomatik yayınlanmaz; ayrı onayla elle uygulanmalıdır."
+            echo "⚠️ supabase/ değişikliği yayınlanmadı — ayrı onay gerekir." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Yayın paketi
+        run: |
+          tar -czf paket/site.tgz -T paket/liste.txt
+          cp deploy/sunucu.sh paket/
+          echo "**$(wc -l < paket/liste.txt) dosya** · commit \`${GITHUB_SHA}\`" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: yayin-paketi, path: paket/, retention-days: 30 }
+
+  yayin:
+    name: Yayınla (onay gerekir)
+    needs: on-kontrol
+    # Ana şalter: kurulum bitip Settings › Variables'ta YAYIN_ACIK=evet yapılana kadar sunucuya hiç bağlanılmaz.
+    if: vars.YAYIN_ACIK == 'evet'
+    runs-on: ubuntu-24.04
+    environment: canli
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: yayin-paketi, path: paket }
+      - name: SSH hazırlığı
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          for v in VPS_SSH_KEY VPS_KNOWN_HOSTS; do [ -n "${!v}" ] || { echo "::error::$v secret'ı tanımlı değil"; exit 1; }; done
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/edk && chmod 600 ~/.ssh/edk
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts && chmod 644 ~/.ssh/known_hosts
+      - name: Paketi sunucuya aktar ve yayınla
+        env:
+          H: ${{ secrets.VPS_HOST }}
+          U: ${{ secrets.VPS_USER }}
+          P: ${{ secrets.VPS_PORT || '22' }}
+        run: |
+          S="ssh -i ~/.ssh/edk -p $P -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20 $U@$H"
+          D="edk-yayin/hazirlik/$GITHUB_RUN_ID"
+          $S "mkdir -p ~/$D/site"
+          scp -i ~/.ssh/edk -P "$P" -o BatchMode=yes -o StrictHostKeyChecking=yes -q paket/site.tgz paket/liste.txt paket/manifest.sha256 paket/sunucu.sh "$U@$H:$D/"
+          # sunucu betiği önce kalıcı yerine kopyalanır: yayın sonrası kontrol başarısız olursa geri dönüş onunla yapılır
+          $S "cp ~/$D/sunucu.sh ~/edk-yayin/sunucu.sh && tar -C ~/$D/site -xzf ~/$D/site.tgz && bash ~/edk-yayin/sunucu.sh yayinla ~/$D $GITHUB_SHA"
+      - name: Yayın sonrası kontrol
+        id: kontrol
+        env:
+          EK_ADRESLER: ${{ vars.EK_ADRESLER }}
+          EDK_OZET_KONTROL: ${{ vars.EDK_OZET_KONTROL }}
+        run: bash deploy/sonra_kontrol.sh "$ALAN_ADI" "$GITHUB_SHA" paket/liste.txt paket/manifest.sha256
+      - name: Kontrol başarısız → önceki sürüme dön
+        if: failure() && steps.kontrol.outcome == 'failure'
+        env:
+          H: ${{ secrets.VPS_HOST }}
+          U: ${{ secrets.VPS_USER }}
+          P: ${{ secrets.VPS_PORT || '22' }}
+        run: |
+          ssh -i ~/.ssh/edk -p "$P" -o BatchMode=yes -o StrictHostKeyChecking=yes "$U@$H" "bash ~/edk-yayin/sunucu.sh geri"
+          echo "::error::Yayın sonrası kontrol başarısız oldu; site önceki sürüme döndürüldü."
+          echo "❌ Kontrol başarısız → önceki sürüme dönüldü." >> "$GITHUB_STEP_SUMMARY"
+      - name: SSH anahtarını sil
+        if: always()
+        run: rm -f ~/.ssh/edk
+
+  geri:
+    name: Elle geri dönüş (onay gerekir)
+    if: github.event_name == 'workflow_dispatch' && inputs.islem == 'geri' && vars.YAYIN_ACIK == 'evet'
+    runs-on: ubuntu-24.04
+    environment: canli
+    steps:
+      - uses: actions/checkout@v4
+      - name: Son yedeğe dön
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          H: ${{ secrets.VPS_HOST }}
+          U: ${{ secrets.VPS_USER }}
+          P: ${{ secrets.VPS_PORT || '22' }}
+        run: |
+          install -d -m 700 ~/.ssh; printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/edk; chmod 600 ~/.ssh/edk; printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          scp -i ~/.ssh/edk -P "$P" -o BatchMode=yes -o StrictHostKeyChecking=yes -q deploy/sunucu.sh "$U@$H:edk-yayin/sunucu.sh"
+          ssh -i ~/.ssh/edk -p "$P" -o BatchMode=yes -o StrictHostKeyChecking=yes "$U@$H" "bash ~/edk-yayin/sunucu.sh geri && bash ~/edk-yayin/sunucu.sh durum"
+          rm -f ~/.ssh/edk
