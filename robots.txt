@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /*?onizleme=
+
+Sitemap: https://e-dukkanim.com/sitemap.xml
+Sitemap: https://e-dukkanim.com/sitemap-magazalar.xml
+Sitemap: https://e-dukkanim.com/sitemap-blog.xml
