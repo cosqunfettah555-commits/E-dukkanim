@@ -17,3 +17,7 @@ node_modules/
 supabase/.temp/
 supabase/.branches/
 supabase/.env
+
+# kaynaktan derleme çıktısı (canlıya giden dosyalar depo kökündedir)
+kaynak/cikti/
+__pycache__/

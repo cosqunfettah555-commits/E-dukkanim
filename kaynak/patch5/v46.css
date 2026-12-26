@@ -1,0 +1,161 @@
+/* =========================== v46 · yeni tema düzenleri =========================== */
+.sf:is(.lay-vybe46,.lay-breathe46,.lay-coral46,.lay-night46) .wrapx{max-width:1264px;margin-inline:auto}
+/* ---- ortak bileşenler ---- */
+.r46 .rh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.r46.c .rh{position:relative;justify-content:center}.r46.c .rh h3{text-align:center}.r46.c .rh .ar46{position:absolute;right:0}
+.ar46{display:inline-flex;gap:6px}.ar46:empty{display:none}
+.ar46 button{width:36px;height:36px;border-radius:50%;border:1px solid var(--l2);background:var(--cb);color:var(--tx);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.ar46 button:hover{background:var(--p);border-color:var(--p);color:var(--on,#fff)}
+.r46 .hs,.tb46s .hs{scroll-behavior:smooth;scrollbar-width:none}.r46 .hs::-webkit-scrollbar,.tb46s .hs::-webkit-scrollbar{display:none}
+.ft46{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:56px 0 24px}
+.ft46>div{display:grid;justify-items:center;text-align:center;gap:8px}
+.ft46 i{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;color:var(--p);background:color-mix(in srgb,var(--p) 8%,transparent);position:relative}
+.ft46.circ i::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--p);clip-path:polygon(0 0,100% 0,100% 70%,0 70%)}
+.ft46 i .ic{width:30px;height:30px}
+.ft46 b{font-size:15px;text-transform:uppercase;letter-spacing:.02em}.ft46 span{font-size:14px;color:var(--mut);max-width:240px;line-height:1.55}
+.ft46.line{border-top:1px solid var(--l2);padding-top:40px}.ft46.line>div{justify-items:start;text-align:left}.ft46.line i{width:48px;height:48px;border-radius:12px}
+.ft46.chips{grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0}.ft46.chips>div{grid-template-columns:auto 1fr;justify-items:start;text-align:left;align-items:center;column-gap:12px;row-gap:2px;padding:14px 16px;border-radius:var(--r);background:var(--cb);border:1px solid var(--l2)}
+.ft46.chips i{grid-row:span 2;width:42px;height:42px;border-radius:12px}.ft46.chips i .ic{width:22px;height:22px}.ft46.chips b{text-transform:none;font-size:14px}.ft46.chips span{font-size:12.5px}
+@media(max-width:820px){.ft46,.ft46.chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.ft46 i{width:60px;height:60px}}
+/* bülten formu */
+.nf46{display:grid;gap:10px;min-width:0}
+.nf46-r{display:flex;min-width:0;background:#fff;border:1px solid var(--l2)}
+.nf46-r input{flex:1;min-width:0;border:0;background:transparent;padding:14px 16px;font:inherit;font-size:14px;color:#111;outline:none}
+.nf46-r .pbtn{flex:none;border-radius:0;margin:0;white-space:nowrap}
+.nf46-c{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.45;opacity:.85;cursor:pointer}.nf46-c input{margin-top:2px;flex:none}
+.nb46 h4{margin:0 0 6px;font-size:20px;letter-spacing:.01em}.nb46 p{margin:0;font-size:14px;opacity:.85;line-height:1.55}
+.nb46{display:grid;gap:18px}
+.fs46{display:flex;gap:14px;flex-wrap:wrap;padding:6px 0 0}.fs46 a{display:grid;place-items:center;color:inherit;opacity:.85}.fs46 a:hover{opacity:1;color:var(--p)}.fs46 .ic{width:20px;height:20px}
+.fs46.circ a{width:38px;height:38px;border-radius:50%;background:#d9d9d9;color:#fff}.fs46.circ a:hover{background:var(--p);color:#fff}
+
+/* ================= IŞIK / SAHİL (vybe46) ================= */
+.sf.lay-vybe46 .ann{background:#141414;color:#fff;font-size:13px;letter-spacing:.02em}
+.sf.lay-vybe46 header.hd{background:var(--bgs);border-bottom:0}
+@media(min-width:900px){
+ .sf.lay-vybe46 header.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding-top:22px;padding-bottom:10px;max-width:1240px;margin:0 auto}
+ .sf.lay-vybe46 header.hd .ssr{order:1;justify-self:start;max-width:260px;border:0;border-bottom:1px solid var(--l2);border-radius:0;background:transparent}
+ .sf.lay-vybe46 header.hd .logo{order:2;font-size:38px;font-weight:800;letter-spacing:.02em}
+ .sf.lay-vybe46 header.hd .hacts{order:3;justify-self:end}
+ .sf.lay-vybe46 header.hd .hacts .hbtn span{display:none}
+ .sf.lay-vybe46 nav.cats{justify-content:center;border:0;background:var(--bgs)}
+ .sf.lay-vybe46 nav.cats>button,.sf.lay-vybe46 nav.cats .dd>button{text-transform:uppercase;font-size:13.5px;letter-spacing:.03em;font-weight:500}
+}
+.cp46{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:48px 0}.cp46.n1{grid-template-columns:1fr}
+.cp46-i{position:relative;display:block;padding:0;border:0;overflow:hidden;aspect-ratio:6/5;background:var(--l2);cursor:pointer;border-radius:var(--r)}
+.cp46-i .pimg,.cp46-i svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cp46-i:hover .pimg{transform:scale(1.05)}
+.cp46-i::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.45),rgba(0,0,0,0) 55%)}
+.cp46-i span{position:absolute;left:0;right:0;bottom:44px;z-index:1;display:grid;justify-items:center;gap:16px;color:#fff}
+.cp46-i b{font-size:26px;text-transform:uppercase;letter-spacing:.03em}
+.cp46-i em{font-style:normal;font-weight:600;font-size:14.5px;padding:10px 30px;border:1.5px solid #fff;transition:.25s}.cp46-i:hover em{background:#fff;color:#111}
+.sf.lay-vybe46 .r46 .rh h3,.sf.lay-vybe46 .ig46 h3{text-transform:uppercase;font-size:26px;letter-spacing:.02em}
+.ig46{display:grid;justify-items:center;text-align:center;gap:12px;margin:64px 0 10px}
+.ig46 h3{display:flex;align-items:center;gap:10px;margin:0}.ig46 h3 .ic{width:28px;height:28px;color:#d62976}
+.ig46 p{margin:0;color:var(--mut);font-size:14.5px}
+.ig46 .pbtn{background:#141414;border-color:#141414;color:#fff;min-width:160px;justify-content:center;border-radius:0}
+.ig46-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;width:100%;margin-top:22px}
+.ig46-g button{aspect-ratio:1;border:0;padding:0;overflow:hidden;background:var(--l2);cursor:pointer;position:relative}
+.ig46-g .pimg,.ig46-g svg{width:100%;height:100%;object-fit:cover;transition:transform .6s}.ig46-g button:hover .pimg{transform:scale(1.06)}
+@media(max-width:820px){.cp46{grid-template-columns:1fr;gap:14px;margin:28px 0}.ig46-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+/* altbilgi: koyu + açık bülten paneli */
+.fx46.vy{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);margin-top:40px}
+.fx46.vy footer.ft{background:#1b1b1b;color:#eee;border:0;margin:0;padding:56px 32px 36px max(32px,calc((100vw - 1240px)/2))}
+.fx46.vy footer.ft :is(h5,b,.ftname){color:#fff}.fx46.vy footer.ft :is(a,.lk,span,p,li){color:#d9d9d9}
+.fx46.vy footer.ft .ftsafe{border-color:rgba(255,255,255,.12)}
+.fx46.vy .fn46{background:color-mix(in srgb,var(--p) 9%,#f2f5f9);padding:64px max(28px,calc((100vw - 1240px)/2)) 40px 28px;color:#141414}
+.fx46.vy .fn46 h4{text-transform:uppercase;font-size:20px}
+@media(max-width:900px){.fx46.vy{grid-template-columns:1fr}.fx46.vy footer.ft{padding:40px 20px}.fx46.vy .fn46{padding:32px 20px}}
+
+/* ================= NEFES / LAVİN (breathe46) ================= */
+.sf.lay-breathe46 header.hd,.sf.lay-breathe46 nav.cats,.sf.lay-breathe46 .mcbar{background:#1f1f1f;color:#fff;border:0}
+.sf.lay-breathe46 header.hd :is(.logo,.hbtn,.hc46 a,.hc46 button){color:#fff}
+.sf.lay-breathe46 header.hd .hbtn{background:transparent!important;border-color:transparent!important;box-shadow:none!important}.sf.lay-breathe46 header.hd .hbtn:hover{color:color-mix(in srgb,var(--p) 70%,#fff)}
+.sf.lay-breathe46 nav.cats :is(button,.dd>button){color:#fff;text-transform:uppercase;font-weight:500;letter-spacing:.02em}
+.sf.lay-breathe46 nav.cats button.on,.sf.lay-breathe46 nav.cats button:hover{color:color-mix(in srgb,var(--p) 70%,#fff)}
+.sf.lay-breathe46 nav.cats .ddm button{color:var(--tx)}
+.sf.lay-breathe46 .ann{background:var(--p);color:var(--on,#fff);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.03em}
+.hc46{display:none}.srch46{display:none}
+@media(min-width:900px){
+ .sf.lay-breathe46 header.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding-top:24px;padding-bottom:18px}
+ .sf.lay-breathe46 .hc46{display:flex;gap:22px;align-items:center;order:1}
+ .hc46 :is(a,button){display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}.hc46 .ic{width:20px;height:20px}
+ .sf.lay-breathe46 header.hd .logo{order:2;font-size:36px;font-weight:300;font-style:italic;letter-spacing:.01em}
+ .sf.lay-breathe46 header.hd .hacts{order:3;justify-self:end}
+ .sf.lay-breathe46 header.hd .ssr{display:none;order:4;grid-column:1/-1;max-width:640px;justify-self:center;width:100%;background:#fff}
+ .sf.lay-breathe46.s46o header.hd .ssr{display:flex}
+ .sf.lay-breathe46 nav.cats{justify-content:center;position:relative;padding-bottom:14px}
+ .srch46{display:inline-flex;position:absolute;right:max(16px,calc((100% - 1240px)/2));align-items:center;gap:8px;background:none;border:0;color:#fff;font:inherit;font-size:13px;cursor:pointer}.srch46 .ic{width:22px;height:22px}
+}
+.bt46{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:56px 0 30px}
+.bt46>div{display:grid;justify-items:center;text-align:center;gap:6px}
+.bt46 h4{margin:0;color:var(--p);text-transform:uppercase;font-size:18px;letter-spacing:.02em}.bt46 small{color:var(--mut);font-size:14px}
+.bt46 button{position:relative;width:100%;aspect-ratio:384/300;margin-top:10px;border:0;cursor:pointer;overflow:hidden;color:#fff;display:grid;place-items:end center;padding:22px;border-radius:var(--r)}
+.bt46 button>.pimg,.bt46 button>svg{position:absolute;inset:12% 18% 22%;width:64%;height:66%;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,.25));transition:transform .5s}
+.bt46 button:hover>.pimg{transform:translateY(-6px)}
+.bt46 em{position:relative;font-style:normal;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid currentColor;padding-bottom:2px}
+.wb46{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:34px 40px;margin:44px 0;background:color-mix(in srgb,var(--p) 10%,#f2f2f2);border-left:6px solid var(--p);border-radius:var(--r)}
+.wb46 b{display:block;font-size:22px;text-transform:uppercase}.wb46 span{color:var(--mut)}
+.sf.lay-breathe46 .r46 .rh h3{color:var(--p);text-transform:uppercase;font-size:24px;font-weight:600}
+@media(max-width:820px){.bt46{grid-template-columns:1fr;gap:28px;margin:30px 0}.wb46{padding:22px}}
+.nb46.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:30px;max-width:1240px;margin:50px auto 0;padding:36px 16px;border-top:1px solid var(--l2)}
+.nb46.row h4{text-transform:uppercase;font-size:18px}
+.sf.lay-breathe46 .nb46.row .nf46-r{border:0;border-bottom:1px solid var(--tx);background:transparent}.sf.lay-breathe46 .nb46.row .nf46-r input{color:var(--tx)}
+.sf.lay-breathe46 .nb46.row .pbtn{text-transform:uppercase;font-weight:800;padding-inline:26px}
+@media(max-width:820px){.nb46.row{grid-template-columns:1fr;gap:16px}}
+
+/* ================= MERCAN / ŞİFA (coral46) ================= */
+.tb46{background:#0b0b0b;color:#fff}.tb46-w{max-width:1240px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.tb46-s{display:flex;gap:18px}.tb46-s a{color:#fff;display:grid}.tb46-s .ic{width:19px;height:19px}.tb46-s a:hover{color:var(--p)}
+.tb46-c{display:flex;gap:18px;font-size:13px}.tb46-c a{color:#e5e5e5;text-decoration:none}
+@media(min-width:900px){
+ .sf.lay-coral46 header.hd{gap:28px;padding-top:26px;padding-bottom:26px}
+ .sf.lay-coral46 header.hd .logo{font-size:40px;font-weight:900;color:var(--p);letter-spacing:-.01em}
+ .sf.lay-coral46 header.hd .ssr{flex:1;max-width:520px;border-radius:999px;background:#fff;border:1px solid var(--l2);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+ .sf.lay-coral46 header.hd .hbtn{border-radius:999px;background:#fff;border:1px solid var(--l2);min-height:46px;padding-inline:16px}
+ .sf.lay-coral46 header.hd .hbtn .ic{color:var(--p)}
+ .sf.lay-coral46 nav.cats{border-top:1px solid var(--l2);border-bottom:0}
+ .sf.lay-coral46 nav.cats>button,.sf.lay-coral46 nav.cats .dd>button{text-transform:uppercase;font-weight:600;font-size:14.5px}
+}
+.sf.lay-coral46 .slide{min-height:460px}
+.tb46s{margin:48px 0}
+.tb46t{display:flex;gap:34px;flex-wrap:wrap}
+.tb46t button{background:none;border:0;padding:0;font:inherit;font-size:clamp(20px,2.4vw,32px);font-weight:500;color:color-mix(in srgb,var(--mut) 60%,transparent);cursor:pointer;transition:color .2s}
+.tb46t button.on,.tb46t button:hover{color:var(--tx)}
+.sf.lay-coral46 .ar46 button{border:0;background:none;width:auto;font-size:26px;padding:0 6px}.sf.lay-coral46 .ar46 button:hover{background:none;color:var(--p)}
+.sf.lay-coral46 .pc .bdg i{border-radius:999px;background:#fff;color:var(--tx);border:1px solid var(--tx);font-weight:500;padding:4px 12px}
+.nb46.band{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto;align-items:center;gap:30px;margin-top:60px;padding:44px max(20px,calc((100% - 1240px)/2));background:var(--p);color:var(--on,#fff)}
+.nb46.band h4{font-size:30px;font-weight:600}.nb46.band p{font-weight:500}
+.nb46.band .nf46-r{border-radius:999px;border:0;overflow:hidden;padding:4px}.nb46.band .nf46-r .pbtn{border-radius:999px;background:#111;border-color:#111;color:#fff}
+.nb46-s{display:flex;gap:18px}.nb46-s a{color:inherit;display:grid}.nb46-s .ic{width:22px;height:22px}
+@media(max-width:980px){.nb46.band{grid-template-columns:1fr;gap:18px}}
+.fx46.co{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.fx46.co footer.ft{margin:0;border:0;background:#fff;padding:56px 32px 40px max(20px,calc((100vw - 1240px)/2))}
+.ff46{background:#000;color:#fff;display:grid;align-content:center;gap:34px;padding:56px max(24px,calc((100vw - 1240px)/2)) 56px 48px}
+.ff46>div{display:flex;gap:16px;align-items:flex-start}.ff46 i{color:var(--p);flex:none}.ff46 .ic{width:30px;height:30px}
+.ff46 b{display:block;font-size:15.5px}.ff46 small{color:#bdbdbd;font-size:13px;line-height:1.5}
+@media(max-width:900px){.fx46.co{grid-template-columns:1fr}.fx46.co footer.ft{padding:36px 20px}.ff46{padding:36px 20px;gap:22px}}
+
+/* ================= GECE / NEON (night46) ================= */
+.sf.lay-night46{background:var(--bgs)}
+.sf.lay-night46 header.hd,.sf.lay-night46 nav.cats,.sf.lay-night46 .mcbar{background:rgba(10,10,12,.82);backdrop-filter:blur(14px);border-color:var(--l2)}
+.sf.lay-night46 .ann{background:linear-gradient(90deg,color-mix(in srgb,var(--p) 55%,#000),#111);color:#fff}
+@media(min-width:900px){.sf.lay-night46 header.hd .ssr{border-radius:999px;background:#151518;border:1px solid var(--l2)}.sf.lay-night46 header.hd .logo{font-weight:800;letter-spacing:-.02em}}
+.sf.lay-night46 .slide{border-radius:24px;overflow:hidden}
+.sf.lay-night46 .pc{background:var(--cb);border:1px solid var(--l2);border-radius:var(--r);transition:transform .25s,border-color .25s,box-shadow .25s}
+.sf.lay-night46 .pc:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--p) 60%,transparent);box-shadow:0 18px 40px -18px color-mix(in srgb,var(--p) 60%,transparent)}
+.sf.lay-night46 .pc .bdg i{border-radius:999px;background:color-mix(in srgb,var(--p) 22%,#111);color:color-mix(in srgb,var(--p) 50%,#fff);font-weight:700}
+.sf.lay-night46 .ft46 i{background:color-mix(in srgb,var(--p) 18%,#111)}
+.sf.lay-night46 .rh h3{font-size:26px;letter-spacing:-.01em}
+.nb46.card{max-width:1240px;margin:56px auto 0;padding:30px 34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px;align-items:center;border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--p) 30%,#111),#121214 60%);border:1px solid var(--l2);color:var(--tx)}
+.nb46.card .nf46-r{border-radius:999px;overflow:hidden;padding:4px;border:0}.nb46.card .nf46-r .pbtn{border-radius:999px}
+@media(max-width:820px){.nb46.card{grid-template-columns:1fr;margin:30px 14px 0}}
+.sf.lay-night46 footer.ft{background:transparent}
+@media(max-width:820px){
+ .ar46{display:none}
+ .r46.c .rh{justify-content:center}.r46 .rh h3{font-size:20px!important}
+ .tb46t{flex-wrap:nowrap;overflow-x:auto;gap:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tb46t::-webkit-scrollbar{display:none}
+ .tb46t button{font-size:19px;white-space:nowrap;flex:none}
+ .tb46s{margin:28px 0}.tb46s .rh{display:block}
+ .cp46-i b{font-size:21px}.cp46-i span{bottom:26px;gap:10px}
+ .tb46-c{font-size:12px;gap:12px}.tb46-w{justify-content:center}
+}

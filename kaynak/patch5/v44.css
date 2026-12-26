@@ -1,0 +1,18 @@
+/* v44 · kayıt doğrulama ve ödeme dönüş ekranları */
+.v44{padding:14px 4px 6px}
+.v44 .spin{width:26px;height:26px;border-width:3px}
+.v44.bad .vfy-ic{background:#fdecec;color:#dc2626}
+.paid44{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#e8f7ee;color:#15803d;font-weight:700;font-size:14px}
+.paid44 .ic{width:18px;height:18px}
+.re44f{display:flex;gap:8px;width:100%;max-width:420px;flex-wrap:wrap}
+.re44f input{flex:1 1 220px;min-width:0;padding:11px 12px;border:1px solid var(--line,#d9dee8);border-radius:10px;font:inherit}
+.re44f .btn{flex:0 0 auto}
+#re44err{min-height:18px}
+.v44 .slugin{width:100%;max-width:420px}
+.pay44{display:grid;gap:14px;max-width:520px;margin:0 auto}
+.pay44-h{display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line,#e5e8ef)}
+.pay44-h .ic{width:18px;height:18px;color:#16a34a}.pay44-h small{margin-left:auto;color:#6b7280;font-size:12px}
+.pay44-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#f6f7fb}
+.pay44-r b{font-size:20px;white-space:nowrap}
+.pay44 .row{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:560px){.re44f .btn{width:100%}.pay44 .row .btn{width:100%}}
