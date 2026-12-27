@@ -40,6 +40,10 @@ sudo find /var/www/e-dukkanim -type f -exec chmod 0644 {} \;
 echo 'EDK_SITE_KOK=/var/www/e-dukkanim' | sudo tee /etc/edk-yayin.conf
 ```
 
+ACL ile yetki vermek de olur (`chown` yerine):
+`sudo setfacl -R -m u:edk-yayin:rwX /var/www/e-dukkanim && sudo setfacl -R -d -m u:edk-yayin:rwX /var/www/e-dukkanim`.
+Hangi yol seçilirse seçilsin `/etc/edk-yayin.conf` dosyası **zorunludur**: yayın betiği site kökünü buradan okur.
+
 Yayın kullanıcısına sudo yetkisi **verilmez**. Bu kullanıcı yalnızca site köküne ve kendi `~/edk-yayin` klasörüne (yedekler) yazabilir.
 `EDK_YEDEK_SAYI=15` satırı eklenirse son 15 yedek saklanır (varsayılan değer de 15).
 
@@ -91,6 +95,7 @@ Yayını durdurmak için değeri silmeniz ya da değiştirmeniz yeterli.
 |---|---|
 | Yayınlamak | PR'ı main'e birleştirin → Actions › "Canlı yayın" › **Review deployments › Approve** |
 | Elle yeniden yayın | Actions › "Canlı yayın" › Run workflow › `yayinla` |
+| Sunucu bağlantı testi | Actions › "Canlı yayın" › Run workflow › `baglanti` (onay ister; salt okunur, ana şalterden bağımsız) |
 | Elle geri dönmek | Actions › "Canlı yayın" › Run workflow › `geri` (onay ister) — son yayından önceki yedeğe döner |
 | Sunucuda durum | `sudo -u edk-yayin EDK_SITE_KOK=/var/www/e-dukkanim bash ~edk-yayin/edk-yayin/sunucu.sh durum` |
 | Daha eski bir yedeğe dönmek | sunucuda: `… sunucu.sh geri 20261227-101500-<commit>` (yedek adları `durum` çıktısında) |

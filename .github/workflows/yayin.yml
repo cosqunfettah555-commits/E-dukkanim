@@ -17,9 +17,9 @@ on:
   workflow_dispatch:
     inputs:
       islem:
-        description: 'yayinla = main dalındaki sürümü yayınla · geri = son yedeğe dön'
+        description: 'yayinla = main dalındaki sürümü yayınla · geri = son yedeğe dön · baglanti = salt okunur sunucu testi'
         type: choice
-        options: [yayinla, geri]
+        options: [yayinla, geri, baglanti]
         default: yayinla
 
 permissions:
@@ -129,3 +129,34 @@ jobs:
           scp -i ~/.ssh/edk -P "$P" -o BatchMode=yes -o StrictHostKeyChecking=yes -q deploy/sunucu.sh "$U@$H:edk-yayin/sunucu.sh"
           ssh -i ~/.ssh/edk -p "$P" -o BatchMode=yes -o StrictHostKeyChecking=yes "$U@$H" "bash ~/edk-yayin/sunucu.sh geri && bash ~/edk-yayin/sunucu.sh durum"
           rm -f ~/.ssh/edk
+
+  baglanti:
+    name: Bağlantı ve sunucu testi (salt okunur, onay gerekir)
+    # Ana şalterden bağımsızdır: sunucuda hiçbir dosyayı değiştirmez, yayın yapmaz.
+    if: github.event_name == 'workflow_dispatch' && inputs.islem == 'baglanti'
+    runs-on: ubuntu-24.04
+    environment: canli
+    steps:
+      - uses: actions/checkout@v4
+      - name: SSH ile bağlan ve sunucuyu denetle
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          H: ${{ secrets.VPS_HOST }}
+          U: ${{ secrets.VPS_USER }}
+          P: ${{ secrets.VPS_PORT || '22' }}
+        run: |
+          for v in VPS_SSH_KEY VPS_KNOWN_HOSTS H U; do [ -n "${!v}" ] && echo "secret tanımlı: $v" || { echo "::error::$v tanımlı değil"; exit 1; }; done
+          install -d -m 700 ~/.ssh; printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/edk; chmod 600 ~/.ssh/edk; printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          set +e
+          ssh -i ~/.ssh/edk -p "$P" -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20 "$U@$H" "bash -s -- $EDK_SUPABASE_REF" < deploy/tani.sh | tee tani.txt
+          rc=${PIPESTATUS[0]}; rm -f ~/.ssh/edk
+          [ "$rc" = 255 ] && { echo "::error::SSH bağlantısı kurulamadı (anahtar, kullanıcı, adres veya known_hosts)"; exit 1; }
+          s=$(awk '/^OZET   index.html/{print $3}' tani.txt)
+          w=$(curl -sS -H 'Cache-Control: no-cache' "https://$ALAN_ADI/index.html?v=$GITHUB_RUN_ID" | sha256sum | cut -d' ' -f1)
+          r=$(sha256sum < index.html | cut -d' ' -f1)
+          { echo "### Bağlantı testi"; echo '```'; cat tani.txt; echo '```'
+            echo "- sunucudaki index.html: \`${s:0:12}\`"; echo "- internetten sunulan: \`${w:0:12}\`"; echo "- main'deki: \`${r:0:12}\`"; } >> "$GITHUB_STEP_SUMMARY"
+          [ -n "$s" ] && [ "$s" = "$w" ] && echo "TAMAM  internetten sunulan index.html = sunucudaki kök (doğru klasör)" || echo "::warning::internetten sunulan index.html sunucudaki kökle aynı değil (yanlış kök veya araya giren önbellek)"
+          [ "$s" = "$r" ] && echo "BİLGİ  canlı index.html main ile aynı" || echo "BİLGİ  canlı index.html main'den farklı — ilk yayın onu main'deki haliyle değiştirecek"
+          exit $rc
