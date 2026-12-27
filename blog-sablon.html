@@ -2602,6 +2602,13 @@ html.dash40-on #modal .att45-l li,html.dash40-on #modal .cust45{border-color:rgb
 .j47-legal .legal p{margin:0 0 8px}
 .j47 .opt{display:flex;gap:8px;align-items:flex-start}
 @media (max-width:560px){.j47-legal{max-height:32vh}}
+/* ===================== v49 · giriş ekranı düzeltmeleri =====================
+   1) Giriş / Mağaza aç sekmeleri: temel stildeki "font:700 14px inherit" geçersiz bir yazım olduğu için tarayıcı
+      yok sayıyordu ve sekmeler varsayılan Arial ile çıkıyordu. Sitenin yazı tipi (Inter) ve ağırlığı veriliyor.
+   2) "N Gün Ücretsiz Deneme Hesabı Oluştur" düğmesi: satır içi display:inline-block, düğmenin ortalayan
+      flex düzenini bozuyordu (yazı sol üstte). Satır içi stil kaldırıldı; düğme tam genişlik ve ortalı. */
+.aseg button{font-family:inherit;font-size:14.5px;font-weight:600;line-height:1.2;letter-spacing:.01em}
+.demohint .sbcta{display:flex;width:100%;margin-top:10px;align-items:center;justify-content:center;text-align:center;white-space:normal;height:auto;min-height:46px;padding:10px 16px;line-height:1.25}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <div id="app"></div><div id="modal"></div><div id="toasts" aria-live="polite"></div>
 <script>window.EDK_H0=location.hash;if(/^https?:$/.test(location.protocol)&&!/claude|claudeusercontent|localhost|127\.0\.0\.1/.test(location.hostname))document.write('<script src="/config.js"><\/script>')</script>
@@ -5080,7 +5087,7 @@ if(!sbOn()){A.renew=()=>A.buynow(`${T().plan.id}|${T().plan.cycle}`);{const pl=A
 /* demo modu: ?demo=1 → Supabase'e dokunmadan örnek mağaza ve hesaplarla tarayıcıda çalışır */
 {const r0=render;render=function(){const x=r0.apply(this,arguments);
  if(DEMO&&!document.getElementById('demobar')){const d=document.createElement('div');d.id='demobar';d.className='demobar';d.innerHTML=`<span><b>Demo modu:</b> örnek verilerle çalışır, yaptığınız değişiklikler yalnızca bu tarayıcıda kalır.</span><a href="${location.pathname}">Gerçek siteye dön</a>`;document.body.insertBefore(d,document.body.firstChild)}
- if(sbOn()&&view()==='giris'){const f=document.querySelector('form[data-form=ologin]');if(f&&!f.querySelector('.demohint')){f.insertAdjacentHTML('afterbegin',`<div class="demohint sbdemo"><b>Mağazanızı ücretsiz deneyin!</b><a class="btn pri" style="display:inline-block;margin-top:12px" href="#kayit">${trialDays()} Gün Ücretsiz Deneme Hesabı Oluştur</a></div>`)}}
+ if(sbOn()&&view()==='giris'){const f=document.querySelector('form[data-form=ologin]');if(f&&!f.querySelector('.demohint')){f.insertAdjacentHTML('afterbegin',`<div class="demohint sbdemo"><b>Mağazanızı ücretsiz deneyin!</b><a class="btn pri sbcta" href="#kayit">${trialDays()} Gün Ücretsiz Deneme Hesabı Oluştur</a></div>`)}}
  return x}}
 /* ================= v15: Supabase ücretsiz plan tasarrufu (küçük resimler, kullanılmayan dosya temizliği, vitrin önbelleği, kullanım göstergesi) ================= */
 /* liste/kart görünümünde küçük resim (≈480px) kullan; ürün sayfası büyük görseli kullanır */

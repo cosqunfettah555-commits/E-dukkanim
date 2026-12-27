@@ -33,7 +33,7 @@ s=s.replace("t.settings.pay={havale:true,kapida:false,kapidaFee:0}","t.settings.
 
 names=sys.argv[1:] or ['v28a','v28b','v28c','v28d','v28e','v28f','v28g','v29','v30','v32','v33','v34','v35','v36','v37','v38','v39','v40','v42','v43seed','v43','v44','v45','v46','v48']
 js=''.join(open(f'/home/claude/patch5/{n}.js',encoding='utf-8').read()+'\n' for n in names if os.path.exists(f'/home/claude/patch5/{n}.js'))
-css=''.join(open(f'/home/claude/patch5/{c}.css',encoding='utf-8').read() for c in ['v28','v29','v34','v39','v40','v42','v43seed','v43','v44','v45','v46','v48'] if os.path.exists(f'/home/claude/patch5/{c}.css'))
+css=''.join(open(f'/home/claude/patch5/{c}.css',encoding='utf-8').read() for c in ['v28','v29','v34','v39','v40','v42','v43seed','v43','v44','v45','v46','v48','v49'] if os.path.exists(f'/home/claude/patch5/{c}.css'))
 anchor="Object.values(DB.tenants).forEach(migrate);save();\nrender();"
 assert s.count(anchor)==1,s.count(anchor)
 s=s.replace(anchor,js+anchor)
