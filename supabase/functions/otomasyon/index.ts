@@ -54,12 +54,15 @@ export async function sendEmail(o: Outbox, f: typeof fetch = fetch): Promise<Sen
   if (!RESEND || !FROM) return { ok: false, permanent: true, error: "E-posta sağlayıcısı yapılandırılmadı (RESEND_API_KEY / MAIL_FROM)" };
   const store = String(o.meta?.store || "");
   const marketing = !!o.meta?.marketing;
+  /* iletişim formu bildirimi: "Yanıtla" denince müşteriye gitsin (yalnızca geçerli tek bir e-posta adresi) */
+  const rt = String(o.meta?.reply_to || "").trim();
+  const replyTo = /^[^@\s<>"',;]+@[^@\s<>"',;]+\.[A-Za-z]{2,}$/.test(rt) && rt.length <= 160 ? rt : "";
   const html = `<div style="font:15px/1.6 system-ui,Segoe UI,Roboto,sans-serif;color:#0A2540;max-width:560px">${esc(o.body).replace(/\n/g, "<br>")}`
     + `<hr style="border:0;border-top:1px solid #e3e9f0;margin:24px 0"><p style="font-size:12px;color:#56677d">${esc(store)}${marketing ? " · Bu iletiyi ticari ileti izniniz olduğu için aldınız. İzninizi mağazadaki Hesabım sayfasından geri çekebilirsiniz." : ""}</p></div>`;
   const tm = withTimeout(12000);
   try {
     const r = await f("https://api.resend.com/emails", { method: "POST", signal: tm.signal, headers: { Authorization: `Bearer ${RESEND}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [o.recipient], subject: o.subject || store || "Bildirim", html, text: o.body }) });
+      body: JSON.stringify({ from: FROM, to: [o.recipient], subject: o.subject || store || "Bildirim", html, text: o.body, ...(replyTo ? { reply_to: replyTo } : {}) }) });
     const j = await r.json().catch(() => ({} as Record<string, unknown>));
     if (r.ok && (j as { id?: string }).id) return { ok: true, id: String((j as { id: string }).id) };
     return { ok: false, permanent: permanentFor(r.status), error: `Resend ${r.status}: ${String((j as { message?: string }).message || "").slice(0, 160)}` };

@@ -110,3 +110,19 @@ Yayını durdurmak için değeri silmeniz ya da değiştirmeniz yeterli.
   - kurcalanmış dosyanın, kök dışına yazmaya çalışan yolun ve aynı anda iki yayının reddedilmesi.
 
   İlk gerçek yayından önce sunucuda `durum` komutunu ve elle bir `yayinla` denemesini birlikte yapmanızı öneririm.
+
+## Site doğrulama kodları (ETBİS, Google) — sunucuda isteğe bağlı tek ayar
+
+Satıcı panelinde (**Alan Adı ve Site › ETBİS kaydı ve site doğrulama kodları**) veya süper yönetici panelinde (**Şirket bilgileri ve sözleşmeler**) yapıştırılan kod, sayfa açılınca tarayıcıda otomatik eklenir. JavaScript çalıştırmayan doğrulama botlarının da kodu görmesi için ana sayfa `dogrulama.php` üzerinden sunulabilir. Bu dosya `index.html`'i okur, kodu `<head>` ve alt bilgiye ekleyip döndürür. Supabase'e ulaşamazsa sayfayı kodsuz olarak yine gösterir.
+
+Etkinleştirmek için Nginx site yapılandırmasındaki `server { … }` bloğuna (PHP zaten `blog.php` için çalışıyor) şu satırı ekleyin:
+
+```nginx
+location = / { try_files /dogrulama.php =404; }
+```
+
+Ardından `sudo nginx -t && sudo systemctl reload nginx` komutunu çalıştırın. Bu satırın eklendiği yerde PHP'yi işleyen `location ~ \.php$` kuralı da etkin olmalıdır (blog.php ile aynı kural).
+
+Kontrol: `curl -s https://e-dukkanim.com/ | grep -i '<meta name'` komutu panelde girilen meta etiketini göstermelidir.
+
+Geri almak için eklenen satırı silip Nginx'i yeniden yükleyin. Bu ayar yapılmazsa site eskisi gibi çalışır.
