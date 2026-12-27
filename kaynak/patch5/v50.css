@@ -1,0 +1,62 @@
+
+/* ===== v50 · renk düzeni: site ve vitrin her zaman açık; işletim sistemi koyu modu tasarımı bozmasın ===== */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+@media (prefers-color-scheme:dark){.ds-badge.info{background:var(--brand-sky-soft);color:var(--brand-navy)}}
+/* koyu panelin kendi düzeni korunur */
+.adm.dash40,html.dash40-on #modal,html.dash40-on .te34{color-scheme:dark}
+html.lg42 :is(.auth,.salog,.sal43){color-scheme:dark}
+
+/* açık/renkli zeminde beyaz kalan yazılar */
+.ilogo.ini38,.ilogo:not(.hasimg){color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+/* vitrin: tema renginin üstündeki beyaz yazılar okunur kalsın */
+.sf :is(.slide h2,.slide p,.bn1 b,.bn1 span,.bn1 em),.bnprev :is(b,span,em,h2){text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.sf .ad-l{box-shadow:inset 0 0 0 100vmax rgba(10,20,40,.30);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sf .aseg button:not(.on){color:color-mix(in srgb,var(--tx,#16181d) 65%,transparent)}
+
+/* ===== açılış göstergesi: markasız, kısa yüklemelerde hiç görünmez ===== */
+.sbload.sbl50{background:#fff;min-height:100vh}
+.sbload.sbl50.kyu{background:#080a1c}
+.sbload.sbl50 .sbspin{opacity:0;animation:sbr 1s linear infinite,sbl50in .2s ease .6s forwards}
+.sbload.sbl50.kyu .sbspin{border-color:rgba(255,255,255,.15);border-top-color:#8b5cf6}
+@keyframes sbl50in{to{opacity:1}}
+
+/* ===== panel mod düğmesi ===== */
+.adm .top .tm50{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.adm .top .tm50 svg{flex:none}
+
+/* ===== boşluk ve hizalama hataları ===== */
+/* entegrasyon merkezi: arama kutusu ile kategori düğmeleri arası */
+.isearch{margin:14px 0 14px}
+.isearch input{width:100%}
+/* süper yönetici › mağazalar: alt başlık ile "Müşteri ekle" arası */
+.hd2>[data-act=sanew45]{margin-top:14px;display:inline-flex;align-items:center;gap:6px}
+/* uygulama mağazası kartları: geniş logolar yazının üstüne binmesin */
+.app28{grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center}
+.app28>.ilogo{align-self:center}
+.app28 .ilogo.hasimg.wm{width:96px!important;min-width:96px!important;max-width:96px!important;height:44px!important}
+.app28 .ilogo.hasimg.wm .bl-in img{max-height:30px!important}
+@media(max-width:520px){.app28 .ilogo.hasimg.wm{width:72px!important;min-width:72px!important;max-width:72px!important}}
+
+/* ===== panel · açık mod: koyu cam bileşenlerinin açık zemin karşılıkları ===== */
+html.pnl50-acik .adm{--gl:#fff;--glb:#e3e8f0;--mute:#5b6478;--ink:#0f172a}
+html.pnl50-acik .adm .main :is(.gl40,.hl40,.kp40){box-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px -22px rgba(15,23,42,.35);backdrop-filter:none;-webkit-backdrop-filter:none}
+html.pnl50-acik .adm :is(.db40-h h2,.gl40 h3,.kp40-v,.big40-v b,.big40-v b.up,.dn40 li b,.ue40-t b,.hl40-p b,.td40 .has b,.tb40 td b,.wr40 b,.tt40 b,.tt40 div span,.br42 b,.tp42 li b,.rf42 li b,.lv42-ring b,.lv42-dv b,.lp42 li b,.fd42 li b,.ba43-s b,.be43-cv b,.lpm40 .lpm-hd b,.lpm40 .lpk40 b,.lpm-cht b,.lpm40 .lpm-rows b){color:#0f172a}
+html.pnl50-acik .adm .main :is(.hd2 h2,.db40 h2,.db40 h3,.gl40>b,.gl40 div>b,.gl40 td>b){color:#0f172a}
+html.pnl50-acik .adm :is(.kp40-l,.dn40 li,.td40 button,.tb40 td,.cr40 li,.rf42 li span,.lv42-dv span,.lp42 li,.dv42,.fd42 li,.tt40,.lpm40 .lpm-main,.lpm-dn .dn40 li,.lpm40 .lpm-rows em,.lpm40 .lpm-hd span){color:#475569}
+html.pnl50-acik .adm .main .tb40 td{border-bottom-color:#eef1f6}
+html.pnl50-acik .adm :is(.ok40,.dp40.up,.tt40 .up span,.lpm40 .lpk40 em,.lvb42,.sal43-lv){color:#15803d}
+html.pnl50-acik .adm .cr40 b{color:#c2410c}
+html.pnl50-acik .adm .wr40{color:#92400e;background:#fffbeb;border-color:#fcd34d}
+html.pnl50-acik .adm .lk40{color:#6d28d9}
+html.pnl50-acik .adm .lk40:hover{color:#4c1d95}
+html.pnl50-acik .adm .tag40{color:#334155;background:#f1f5f9;border-color:#e2e8f0}
+html.pnl50-acik .adm .hl40 small{color:color-mix(in srgb,var(--kc) 70%,#0f172a)}
+html.pnl50-acik .adm .kp40-i b{color:color-mix(in srgb,var(--kc) 65%,#0f172a)!important}
+html.pnl50-acik .adm .sg40 button:is(:hover,.on){color:#fff}
+html.pnl50-acik .adm :is(.ch40,.st40) text{fill:#64748b}
+html.pnl50-acik .adm :is(.ch40,.st40) .gr line{stroke:#e2e8f0}
+html.pnl50-acik .adm .ch40 :is(.ep,.hc,.hp){fill:#fff}
+html.pnl50-acik .adm .ch40 .hx{stroke:#94a3b8}
+html.pnl50-acik .adm .main svg text{fill:#475569}
+html.pnl50-acik .adm .av42{color:#fff}
+html.pnl50-acik .adm .cyc button em{color:#be185d}
