@@ -2671,6 +2671,101 @@ html.pnl50-acik .adm .ch40 .hx{stroke:#94a3b8}
 html.pnl50-acik .adm .main svg text{fill:#475569}
 html.pnl50-acik .adm .av42{color:#fff}
 html.pnl50-acik .adm .cyc button em{color:#be185d}
+
+/* ===== v51 · ürün formu düzeni ===== */
+/* görsel alanı: ana görsel küçük önizleme, düğmeler yanında */
+.pfs29 .pfimg{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 18px;align-items:start}
+.pfs29 .pfimg>div:first-child{grid-row:1/span 4;width:200px;max-width:200px}
+.pfs29 .pfimg>div:first-child .pimg{width:200px;height:200px;margin:0;object-fit:contain}
+.pfs29 .pfimg>:not(:first-child){grid-column:2}
+.pfs29 .pfimg .gadm{display:flex;flex-wrap:wrap;gap:8px}
+.pfs29 .pfimg .gadm:empty{display:none}
+.pfs29 .pfimg .gadm .pimg,.pfs29 .pfimg .gadm img{width:72px!important;height:72px!important;aspect-ratio:1;margin:0;object-fit:contain}
+.pfs29 .pfimg>label.btn{width:auto;justify-self:start}
+@media(max-width:640px){.pfs29 .pfimg{grid-template-columns:minmax(0,1fr)}.pfs29 .pfimg>:not(:first-child){grid-column:1}.pfs29 .pfimg>div:first-child{grid-row:auto;width:160px}.pfs29 .pfimg>div:first-child .pimg{width:160px;height:160px}}
+
+/* fiyat satırı: tüm alanlar aynı hizada ve aynı yükseklikte */
+.pfs29 .g4.p29r{align-items:start}
+.pfs29 .p29r>label.f{display:grid;grid-template-rows:auto auto;align-content:start;gap:6px}
+.pfs29 .p29r>label.f>span{min-height:0;line-height:1.3}
+.pfs29 .p29r>label.f>:is(input,select){height:46px;min-height:46px;box-sizing:border-box}
+.pfs29 .p29r>label.f>:is(.vmode,.vprev){grid-row:auto}
+.pfs29 .vmode{margin-top:2px;gap:16px}
+.pfs29 .vprev{margin-top:-2px}
+@media(max-width:900px){.pfs29 .g4.p29r{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* bayrak seçimleri (yeni / kampanyalı / çok satan) */
+.pfs29 label.row.sm:has(>input[type=checkbox]),.pfb29 .row>label.row.sm{display:inline-flex;align-items:center;gap:8px;margin:10px 18px 0 0}
+
+/* stok ve seçenek satırı: stok, seçeneğe özel fiyat ve barkod aynı boyda yan yana */
+.pfs29 .vmx{display:grid;gap:12px;margin-top:4px}
+.pfs29 .vmx>label.f{display:grid;grid-template-columns:repeat(3,minmax(0,180px));gap:6px 10px;align-items:end;max-width:none;width:auto}
+.pfs29 .vmx>label.f>span:first-child{grid-column:1/-1}
+.pfs29 .vmx input{width:100%!important;height:46px;box-sizing:border-box}
+.pfs29 .vmx .vpx28{display:contents;margin:0}
+.pfs29 .vmx .vpx28 input{padding:10px 12px;font-size:14px}
+.pfs29 .vmx td{padding:6px 8px;vertical-align:middle}
+.pfs29 .vmx td input{height:40px}
+@media(max-width:640px){.pfs29 .vmx>label.f{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== koyu panel: okunmayan yazılar ===== */
+/* onay kutusu ve seçim düğmeleri koyu zeminde görünür */
+html.dash40-on :is(.adm .main,#modal) input:is([type=checkbox],[type=radio]):not([hidden]){color-scheme:light;accent-color:#7c3aed}
+/* ürün listesinde seçili satır */
+.adm.dash40 tr.sel td{background:rgba(139,92,246,.14)!important}
+/* e-posta önizlemesi: gerçek e-postadaki gibi koyu yazı */
+html.dash40-on #modal .mailprev{color:#16181d;color-scheme:light}
+html.dash40-on #modal#modal .mailprev.mailprev :is(td,th,b,strong,p,span,small,div,h1,h2,h3,h4,li,em):not(.x51):not(.y51){color:inherit}
+/* paket yenileme kartları */
+.adm.dash40 .buyc .bp{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+.adm.dash40 .buyc .bp.pop{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.18)}
+.adm.dash40 .buyc .bp>b{color:#fff;font-size:1.05rem}
+.adm.dash40 .buyc .bpp{color:#fff;font-size:1.5rem;font-weight:800}
+.adm.dash40 .buyc .bpp small{color:#a5acd0;font-size:.8rem;font-weight:600}
+.adm.dash40 .buyc .bp ul{color:#cdd2f2}
+.adm.dash40 .buyc .bp .btn.ghost{color:#fff;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+/* aylık / yıllık gibi sekmeli seçimler */
+html.dash40-on :is(.adm .main,#modal) .seg button{color:#c7cbe6}
+html.dash40-on :is(.adm .main,#modal) .seg button.on{color:#fff;background:rgba(139,92,246,.38);box-shadow:inset 0 0 0 1px rgba(167,139,250,.5)}
+
+/* açık panel karşılıkları */
+html.pnl50-acik .adm .buyc .bp>b,html.pnl50-acik .adm .buyc .bpp{color:#0f172a}
+
+/* ===== süper yönetici › mağazalar: "Müşteri ekle" başlığın sağında ===== */
+.hd2:has(>[data-act=sanew45]){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center}
+.hd2:has(>[data-act=sanew45])>:not([data-act=sanew45]){grid-column:1}
+.hd2>[data-act=sanew45]{grid-column:2;grid-row:1/span 2;margin:0!important;align-self:center}
+@media(max-width:640px){.hd2:has(>[data-act=sanew45]){grid-template-columns:minmax(0,1fr)}.hd2>[data-act=sanew45]{grid-column:1;grid-row:auto;margin-top:14px!important;justify-self:start}}
+
+/* ===== slider ve görseller sekmesi ===== */
+.hd2w51{align-items:flex-start;gap:16px;margin-bottom:6px}
+.gn51{margin:4px 0 16px}
+
+/* ===== vitrin: yan bannerlı manşette slayt boşluk bırakmasın ===== */
+.mhero .sl{display:flex;flex-direction:column;min-height:100%}
+.mhero .slt{flex:1 1 auto;align-items:stretch}
+.mhero .slt>.slide{height:auto;min-height:100%}
+.mhero .bns.stack{grid-auto-rows:1fr}
+
+/* ürün formu: taşınan etiketler ve seçenekler */
+.pfs29 .etk51{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#e5e7eb)}
+.pfs29 .etk51>label.row.sm{margin:0!important}
+.pfs29 .etk51>label.f{flex:0 0 220px;margin:0}
+.pfs29 .vg51{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:6px}
+@media(max-width:700px){.pfs29 .vg51{grid-template-columns:minmax(0,1fr)}}
+.pfs29 .vmx>label.f{grid-template-columns:repeat(3,minmax(120px,180px))!important}
+html.dash40-on #modal .ched-empty{display:block;background:rgba(255,255,255,.04)!important;border:1px dashed rgba(255,255,255,.14);border-radius:10px;padding:8px 12px;color:#a5acd0!important}
+html.dash40-on #modal .pfmore29>summary::before{background:rgba(139,92,246,.35)!important;color:#fff!important}
+.buyc .seg{display:inline-flex;width:auto;flex:none;white-space:nowrap}
+.buyc .seg button{white-space:nowrap;padding-inline:14px}
+/* koyu panel: banner önizlemesindeki yazılar kendi renginde */
+.adm.dash40 .main .bnprev :is(b,strong,h2,h3,h4,span,em):not(#x51):not(#y51){color:inherit}
+/* banner yazı gölgesi kaldırıldı: açık renkli bannerlarda koyu yazıyı bulanıklaştırıyordu (görselli bannerlarda karartma ayarı var) */
+.sf .bn1 :is(b,span,em),.bnprev :is(b,span,em,h2){text-shadow:none!important}
+.sled .sw{flex-wrap:wrap;row-gap:10px}
+/* koyu panelde vitrin önizlemesi (tema sekmesi) panelin koyu renk değişkenlerini almasın */
+:is(.adm.dash40,html.dash40-on #modal,html.dash40-on .te34) .sf:not(.dk){--bg:#f2f5f9;--card:#fff;--ink:#0a2540;--mute:#56677d;--line:#dbe3ec;--soft:#eaf1f8;--pri:#0a2540;--onpri:#fff;color:var(--tx,#16181d)}
+:is(.adm.dash40,html.dash40-on #modal,html.dash40-on .te34) .sf:not(.dk) .ftct a{color:inherit}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <div id="app"></div><div id="modal"></div><div id="toasts" aria-live="polite"></div>
 <script>window.EDK_H0=location.hash;if(/^https?:$/.test(location.protocol)&&!/claude|claudeusercontent|localhost|127\.0\.0\.1/.test(location.hostname))document.write('<script src="/config.js"><\/script>')</script>
@@ -2977,8 +3072,8 @@ function fillSample(closed){const W=ui.w;let id;do{id=W.type==='sahis'?genTckn()
 
 /* ================= ADMIN ================= */
 function vAdmin(t){const nNew=t.orders.filter(o=>o.status==='yeni').length;const nTk=(DB.tickets||[]).filter(k=>k.slug===t.slug&&k.unreadM).length;const d=daysLeft(t);
- const tabs=[['genel','Genel Bakış',IC.home],['raporlar','Raporlar',IC.chart||IC.spark||IC.doc],['urunler','Ürünler',IC.box,stockAlarms(t)],['stok','Stok ve Depo',IC.truck||IC.box],['siparisler','Sipariş ve Fatura',IC.cart,nNew],['kampanya','Kampanya ve Kupon',IC.ticket],['pazarlama','Pazarlama ve SEO',IC.search||IC.spark||IC.ticket],['musteri','Müşteriler',IC.users],['otomasyon','Otomasyonlar',IC.sparkle||IC.mail],['tema','Tema ve Tasarım',IC.brush],['metin','Yazı ve Metinler',IC.doc],['site','Alan Adı ve Site',IC.globe],['entegrasyon','Entegrasyonlar',IC.plug],['hesap','Hesap ve Abonelik',IC.bank],['destek','Platform Desteği',IC.headset||IC.help,nTk]];
- const V={otomasyon:tOto,stok:tStok,pazarlama:tPazar,raporlar:tRapor,genel:tGenel,metin:tMetin,urunler:tUrun,siparisler:tSiparis,kampanya:tKampanya,musteri:tMusteri,tema:tTema,site:tSite,entegrasyon:tEnteg,hesap:tHesap,destek:tDestek};
+ const tabs=[['genel','Genel Bakış',IC.home],['raporlar','Raporlar',IC.chart||IC.spark||IC.doc],['urunler','Ürünler',IC.box,stockAlarms(t)],['stok','Stok ve Depo',IC.truck||IC.box],['siparisler','Sipariş ve Fatura',IC.cart,nNew],['kampanya','Kampanya ve Kupon',IC.ticket],['pazarlama','Pazarlama ve SEO',IC.search||IC.spark||IC.ticket],['musteri','Müşteriler',IC.users],['otomasyon','Otomasyonlar',IC.sparkle||IC.mail],['tema','Tema ve Tasarım',IC.brush],['gorsel','Slider ve Görseller',IC.image||IC.brush],['metin','Yazı ve Metinler',IC.doc],['site','Alan Adı ve Site',IC.globe],['entegrasyon','Entegrasyonlar',IC.plug],['hesap','Hesap ve Abonelik',IC.bank],['destek','Platform Desteği',IC.headset||IC.help,nTk]];
+ const V={gorsel:t=>tGorsel51(t),otomasyon:tOto,stok:tStok,pazarlama:tPazar,raporlar:tRapor,genel:tGenel,metin:tMetin,urunler:tUrun,siparisler:tSiparis,kampanya:tKampanya,musteri:tMusteri,tema:tTema,site:tSite,entegrasyon:tEnteg,hesap:tHesap,destek:tDestek};
  const banner=t.suspended?`<div class="expb bad"><span><b>Mağazanız platform yöneticisi tarafından askıya alındı.</b> Vitrin ziyaretçilere kapalı. Ayrıntı için destek talebi açın.</span><button class="btn sm" data-act="tab" data-v="destek">Destek talebi aç</button></div>`
   :d<0?`<div class="expb bad"><span><b>Aboneliğinizin süresi ${-d} gün önce doldu.</b> Vitrininiz ziyaretçilere kapalı.</span><button class="btn sm pink" data-act="renew">Hemen yenile</button></div>`
   :d<=7?`<div class="expb"><span><b>Aboneliğinizin bitmesine ${d} gün kaldı</b> (${fdate(t.plan.renew)}). Süre dolduğunda vitrin kapanır.</span><button class="btn sm" data-act="renew">Aboneliği yenile</button></div>`:'';
@@ -8864,6 +8959,40 @@ document.addEventListener('submit',e=>{const f=e.target;if(!f||!f.dataset||!f.da
  try{const a=document.querySelector('.adm');document.documentElement.classList.toggle('pnl50-acik',!!a&&tema50()==='acik');
   if(a){const row=a.querySelector('.top .row');if(row&&!row.querySelector('.tm50'))row.insertAdjacentHTML('afterbegin',temaBtn50())}}catch(e){}
  return o}}
+
+/* ===== v51 · "Slider ve Görseller" sekmesi + koyu modda açık içerik önizlemeleri ===== */
+
+/* 1) Mağaza paneli: manşet slider ve kampanya bannerlarının görselleri tek, kolay bulunan bir sekmede */
+function tGorsel51(t){
+ if(ui.slSel===undefined&&(t.theme.slides||[]).length)ui.slSel=0;
+ return `<div class="row between hd2w51"><div class="hd2"><h2>Slider ve görseller</h2><p class="mute">Mağaza ana sayfanızdaki manşet slaytlarına ve kampanya bannerlarına kendi görsellerinizi yükleyin. Değişiklikler kaydedildiği anda vitrine yansır.</p></div><a class="btn sm ghost" href="#magaza">${IC.eye||''} Vitrinde gör</a></div>
+<div class="note sm gn51"><b>Önerilen boyutlar:</b> slayt görseli 1920×800 px, banner görseli 1200×600 px · JPG, PNG veya WebP. Görselin üzerine yazı yazılacağı için sol tarafı sade olan görseller daha iyi görünür.</div>
+${slideEditor(t)}${bannerEditor(t)}`}
+
+/* 2) Koyu panelde açık zeminli önizlemeler (e-posta, tema/banner önizlemesi) koyu yazı rengini korusun */
+function dkText40(root){if(!root)return;const lum=(r,g,b)=>{const f=x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+ const bgDark=e=>{let x=e;while(x&&x!==document.body){const m=getComputedStyle(x).backgroundColor.match(/[\d.]+/g);if(m&&(m[3]===undefined||+m[3]>.35))return lum(+m[0],+m[1],+m[2])<.3;x=x.parentElement}return true};
+ const W=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const seen=new Set();let n;while((n=W.nextNode())){const e=n.parentElement;if(!e||seen.has(e)||!n.textContent.trim())continue;seen.add(e);if(e.dataset.dk40||e.closest('.sf,svg,iframe,.ilogo,.lpm,.tc37,.tp37,.mailprev,.bnprev,.bp'))continue;
+  const m=getComputedStyle(e).color.match(/[\d.]+/g);if(!m)continue;const r=+m[0],g=+m[1],b=+m[2];if(lum(r,g,b)>=.2)continue;if(!bgDark(e))continue;
+  const k=.62;e.style.setProperty('color',`rgb(${Math.round(r+(255-r)*k)},${Math.round(g+(255-g)*k)},${Math.round(b+(255-b)*k)})`,'important');e.dataset.dk40='1'}}
+
+/* 3) Ürün formu: formun altında dağınık kalan etiketler ve renk/beden seçenekleri ilgili bölümlere taşınır */
+function urunFormDuzen51(){try{const f=document.querySelector('#modal form');if(!f)return;const pf=f.querySelector(':scope>.pf29');if(!pf)return;
+ const secs=[...pf.querySelectorAll(':scope>.pfs29')];const fiyat=secs.find(s=>s.querySelector('input[name=price]')),stok=secs.find(s=>s.querySelector('.vmx'));
+ const bay=f.querySelector(':scope>.row:has(input[name=f_kampanya])');
+ if(bay&&fiyat){const b=fiyat.querySelector('.pfb29');let et=b.querySelector('.etk51');if(!et){et=document.createElement('div');et.className='etk51';const y=b.querySelector('label.row.sm:has(input[name=f_yeni])');if(y)et.appendChild(y);b.appendChild(et)}
+  [...bay.children].forEach(c=>et.appendChild(c));bay.remove()}
+ const g2=f.querySelector(':scope>.g2:has(.vgrid)');
+ if(g2&&stok){const b=stok.querySelector('.pfb29'),vg=g2.querySelector('.vgrid');if(vg){vg.classList.add('vg51');b.insertBefore(vg,b.firstChild)}
+  const at=g2.querySelector('label.f:has(textarea)');if(at){at.style.display='none';b.appendChild(at)}g2.remove()}
+}catch(e){}}
+{const om=openModal;openModal=function(){const o=om.apply(this,arguments);urunFormDuzen51();return o}}
+{const r0=render;render=function(){const o=r0.apply(this,arguments);urunFormDuzen51();return o}}
+
+/* 4) Koyu panelde slayt/banner önizlemeleri ve renk düğmeleri gerçek renklerini/görsellerini göstersin */
+function onizRenk51(){try{if(!document.documentElement.classList.contains('dash40-on'))return;
+ document.querySelectorAll('.adm .main :is(.bnprev,.bgb,.slthumb,.bnsw),#modal :is(.bnprev,.bgb,.slthumb)').forEach(e=>{const b=e.style.getPropertyValue('background')||e.style.getPropertyValue('background-image');if(b&&e.style.getPropertyPriority('background')!=='important')e.style.setProperty('background',b,'important')})}catch(e){}}
+{const r0=render;render=function(){const o=r0.apply(this,arguments);onizRenk51();return o}}
 
 Object.values(DB.tenants).forEach(migrate);save();
 render();
