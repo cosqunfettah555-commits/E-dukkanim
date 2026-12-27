@@ -1,0 +1,7 @@
+/* ===================== v49 · giriş ekranı düzeltmeleri =====================
+   1) Giriş / Mağaza aç sekmeleri: temel stildeki "font:700 14px inherit" geçersiz bir yazım olduğu için tarayıcı
+      yok sayıyordu ve sekmeler varsayılan Arial ile çıkıyordu. Sitenin yazı tipi (Inter) ve ağırlığı veriliyor.
+   2) "N Gün Ücretsiz Deneme Hesabı Oluştur" düğmesi: satır içi display:inline-block, düğmenin ortalayan
+      flex düzenini bozuyordu (yazı sol üstte). Satır içi stil kaldırıldı; düğme tam genişlik ve ortalı. */
+.aseg button{font-family:inherit;font-size:14.5px;font-weight:600;line-height:1.2;letter-spacing:.01em}
+.demohint .sbcta{display:flex;width:100%;margin-top:10px;align-items:center;justify-content:center;text-align:center;white-space:normal;height:auto;min-height:46px;padding:10px 16px;line-height:1.25}
