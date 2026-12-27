@@ -11,8 +11,9 @@ rep("['kampanya','Kampanya ve Kupon',IC.ticket],","['kampanya','Kampanya ve Kupo
 rep("['destek','Destek talepleri',IC.chat,open]","['destek','Destek talepleri',IC.headset||IC.chat,open]")
 rep("['destek','Platform Desteği',IC.help,nTk]","['destek','Platform Desteği',IC.headset||IC.help,nTk]")
 rep("['musteri','Müşteriler',IC.users],","['musteri','Müşteriler',IC.users],['otomasyon','Otomasyonlar',IC.sparkle||IC.mail],")
+rep("['musteri','Müşteriler',IC.users],","['musteri','Müşteriler',IC.users],['mesaj','Mesajlar',IC.mail||IC.chat,msgN52()],")
 rep("['tema','Tema ve Tasarım',IC.brush],","['tema','Tema ve Tasarım',IC.brush],['gorsel','Slider ve Görseller',IC.image||IC.brush],")
-rep("const V={raporlar:tRapor,genel:tGenel,","const V={gorsel:t=>tGorsel51(t),otomasyon:tOto,stok:tStok,pazarlama:tPazar,raporlar:tRapor,genel:tGenel,")
+rep("const V={raporlar:tRapor,genel:tGenel,","const V={mesaj:t=>tMesaj52(t),gorsel:t=>tGorsel51(t),otomasyon:tOto,stok:tStok,pazarlama:tPazar,raporlar:tRapor,genel:tGenel,")
 rep("['sirket','Şirket bilgileri ve sözleşmeler',IC.doc]];","['sirket','Şirket bilgileri ve sözleşmeler',IC.doc],['sistem','Sistem ve kayıtlar',IC.shield||IC.doc],['uyg','Uygulama mağazası',IC.plug||IC.grid],['ziyaret','Site ziyaretleri',IC.chart42||IC.spark],['canli','Canlı ziyaretçiler',IC.live42||IC.eye],['blog','Blog yazıları',IC.pen43||IC.doc],['alanadi','Alan adları',IC.globe||IC.link],['denetim','Denetim kayıtları',IC.lock||IC.doc]];")
 rep("const V={genel:saGenel,","const V={alanadi:(...a)=>saDomains45(...a),blog:saBlog43,ziyaret:saVisits42,canli:saLive42,denetim:saAudit,sistem:saSystem,uyg:saApps,genel:saGenel,")
 
@@ -32,9 +33,9 @@ for a,b in [("p_buy:W.mode==='buy',p_method:'havale'","p_buy:W.mode==='buy',p_me
 s=s.replace("siparişler ve 12 temanın tamamı açık","siparişler ve ${THEMES.length} temanın tamamı açık")
 s=s.replace("t.settings.pay={havale:true,kapida:false,kapidaFee:0}","t.settings.pay={havale:false,kapida:false,kapidaFee:0}")
 
-names=sys.argv[1:] or ['v28a','v28b','v28c','v28d','v28e','v28f','v28g','v29','v30','v32','v33','v34','v35','v36','v37','v38','v39','v40','v42','v43seed','v43','v44','v45','v46','v48','v50','v51']
+names=sys.argv[1:] or ['v28a','v28b','v28c','v28d','v28e','v28f','v28g','v29','v30','v32','v33','v34','v35','v36','v37','v38','v39','v40','v42','v43seed','v43','v44','v45','v46','v48','v50','v51','v52']
 js=''.join(open(f'/home/claude/patch5/{n}.js',encoding='utf-8').read()+'\n' for n in names if os.path.exists(f'/home/claude/patch5/{n}.js'))
-css=''.join(open(f'/home/claude/patch5/{c}.css',encoding='utf-8').read() for c in ['v28','v29','v34','v39','v40','v42','v43seed','v43','v44','v45','v46','v48','v49','v50','v51'] if os.path.exists(f'/home/claude/patch5/{c}.css'))
+css=''.join(open(f'/home/claude/patch5/{c}.css',encoding='utf-8').read() for c in ['v28','v29','v34','v39','v40','v42','v43seed','v43','v44','v45','v46','v48','v49','v50','v51','v52'] if os.path.exists(f'/home/claude/patch5/{c}.css'))
 anchor="Object.values(DB.tenants).forEach(migrate);save();\nrender();"
 assert s.count(anchor)==1,s.count(anchor)
 s=s.replace(anchor,js+anchor)
