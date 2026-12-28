@@ -2854,6 +2854,18 @@ html.dash40-on #modal .pfmore29>summary::before{background:rgba(139,92,246,.35)!
  .sf.v2:not(.fx39):not(.hero-bleed) .slide{min-height:clamp(220px,58vw,320px)}
  .sf.v2:not(.fx39) .slide h2{font-size:clamp(24px,7vw,34px)}
 }
+
+/* ===== v52 · yönetim paneli: kenar menüsü tutarlılığı ve hızlı sayfa geçişi ===== */
+/* Kenar menüsü etiketleri iki modda da tek satırda kalır ve aynı ölçüde çizilir. */
+.adm .side .navs .nav{white-space:nowrap;font-size:15px;line-height:1.2;padding:0 12px;gap:12px;min-height:44px}
+.adm .side .navs .nav>span,.adm .side .navs .nav>b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.adm .side .navs .nav .ic{flex:0 0 auto}
+html.pnl50-acik .adm .side .navs .nav{font-weight:600}
+/* Sayfa geçişi: daha kısa, bulanıklıksız; yalnızca yeni sayfa içeriği kayar */
+.main.pg42 .pgi42{animation-duration:.28s;animation-delay:calc(var(--i,0) * 18ms);animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+@keyframes pg42in{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none;filter:none}}
+.main.pg42::before{animation-duration:.45s}
+@media (prefers-reduced-motion:reduce){.main.pg42 .pgi42,.main.pg42::before{animation:none!important}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <div id="app"></div><div id="modal"></div><div id="toasts" aria-live="polite"></div>
 <script>window.EDK_H0=location.hash;if(/^https?:$/.test(location.protocol)&&!/claude|claudeusercontent|localhost|127\.0\.0\.1/.test(location.hostname))document.write('<script src="/config.js"><\/script>')</script>
