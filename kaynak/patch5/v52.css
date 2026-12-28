@@ -86,3 +86,15 @@
  .sf.v2:not(.fx39):not(.hero-bleed) .slide{min-height:clamp(220px,58vw,320px)}
  .sf.v2:not(.fx39) .slide h2{font-size:clamp(24px,7vw,34px)}
 }
+
+/* ===== v52 · yönetim paneli: kenar menüsü tutarlılığı ve hızlı sayfa geçişi ===== */
+/* Kenar menüsü etiketleri iki modda da tek satırda kalır ve aynı ölçüde çizilir. */
+.adm .side .navs .nav{white-space:nowrap;font-size:15px;line-height:1.2;padding:0 12px;gap:12px;min-height:44px}
+.adm .side .navs .nav>span,.adm .side .navs .nav>b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.adm .side .navs .nav .ic{flex:0 0 auto}
+html.pnl50-acik .adm .side .navs .nav{font-weight:600}
+/* Sayfa geçişi: daha kısa, bulanıklıksız; yalnızca yeni sayfa içeriği kayar */
+.main.pg42 .pgi42{animation-duration:.28s;animation-delay:calc(var(--i,0) * 18ms);animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+@keyframes pg42in{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none;filter:none}}
+.main.pg42::before{animation-duration:.45s}
+@media (prefers-reduced-motion:reduce){.main.pg42 .pgi42,.main.pg42::before{animation:none!important}}
