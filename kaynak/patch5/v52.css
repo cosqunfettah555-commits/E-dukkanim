@@ -98,3 +98,7 @@ html.pnl50-acik .adm .side .navs .nav{font-weight:600}
 @keyframes pg42in{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none;filter:none}}
 .main.pg42::before{animation-duration:.45s}
 @media (prefers-reduced-motion:reduce){.main.pg42 .pgi42,.main.pg42::before{animation:none!important}}
+
+/* Açık modda yan menü, koyu moddaki renk değerlerini kullanır: menü iki modda aynı görünür.
+   Neden: --ink/--mute light-dark() ile tanımlı; açık modda menüye koyu zemin üzerinde koyu yazı geliyordu. */
+html.pnl50-acik .adm .side{color-scheme:dark;--ink:#eef0ff;--mute:#9ba3c9;--glb:rgba(255,255,255,.1)}
