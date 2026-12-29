@@ -2866,6 +2866,22 @@ html.pnl50-acik .adm .side .navs .nav{font-weight:600}
 @keyframes pg42in{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none;filter:none}}
 .main.pg42::before{animation-duration:.45s}
 @media (prefers-reduced-motion:reduce){.main.pg42 .pgi42,.main.pg42::before{animation:none!important}}
+/* ===== v53 · Sade (ücretsiz tema) vitrin yenilemesi =====
+   Yapı (HTML/JS) değişmez; yalnızca görünüm. Yalnızca Sade etkilenir (lay-vertical + card-flat; Lina card-shadow olduğu için dışarıda kalır). */
+.sf.lay-vertical.card-flat .wrapx.narrow{max-width:1180px;padding-inline:clamp(16px,4vw,44px)}
+.sf.lay-vertical.card-flat .slide{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);min-height:clamp(300px,40vw,440px);padding:clamp(28px,5vw,64px) 0}
+.sf.lay-vertical.card-flat .rh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--l2);padding:0 0 10px;margin:28px 0 20px}
+.sf.lay-vertical.card-flat .rh h3{margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.sf.lay-vertical.card-flat .rh .lk{font-size:13px;color:var(--mut)}
+.sf.lay-vertical.card-flat .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 22px}
+@media(min-width:900px){.sf.lay-vertical.card-flat .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 22px}}
+.sf.lay-vertical.card-flat .pc{border:0;background:transparent;box-shadow:none;border-radius:0}
+.sf.lay-vertical.card-flat .pc .pimg{aspect-ratio:4/5;border-radius:0;background:var(--l2);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.sf.lay-vertical.card-flat .pc:hover .pimg{transform:scale(1.025)}
+.sf.lay-vertical.card-flat .pc .pcb{padding:12px 0 0;gap:3px}
+.sf.lay-vertical.card-flat .pc .pn{font-size:15px;font-weight:500;letter-spacing:.005em}
+.sf.lay-vertical.card-flat .pc .pr{font-size:15px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.sf.lay-vertical.card-flat .pc .pimg{transition:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <div id="app"></div><div id="modal"></div><div id="toasts" aria-live="polite"></div>
 <script>window.EDK_H0=location.hash;if(/^https?:$/.test(location.protocol)&&!/claude|claudeusercontent|localhost|127\.0\.0\.1/.test(location.hostname))document.write('<script src="/config.js"><\/script>')</script>
