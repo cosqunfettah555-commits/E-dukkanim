@@ -2870,6 +2870,22 @@ html.pnl50-acik .adm .side .navs .nav{font-weight:600}
 /* Açık modda yan menü, koyu moddaki renk değerlerini kullanır: menü iki modda aynı görünür.
    Neden: --ink/--mute light-dark() ile tanımlı; açık modda menüye koyu zemin üzerinde koyu yazı geliyordu. */
 html.pnl50-acik .adm .side{color-scheme:dark;--ink:#eef0ff;--mute:#9ba3c9;--glb:rgba(255,255,255,.1)}
+
+/* Açık modda yan menünün koyu moddaki kartı: aynı kenar, boşluk, köşe ve düzen.
+   Kaynak: v40 (.adm.dash40 .side …), v42, v43. Açık modda .dash40 sınıfı eklenmediği için kurallar burada tekrarlanır.
+   Arka plana koyu zemin eklendi; koyu modda menü koyu sayfa zemini üzerinde yarı saydam duruyordu. */
+html.pnl50-acik .adm .side{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),#080a1c;border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);margin:12px 0 12px 12px;border-radius:22px;height:calc(100vh - 24px);top:12px;box-shadow:0 20px 60px -30px #000;scrollbar-gutter:stable}
+html.pnl50-acik .adm .side .nav.on{background:linear-gradient(90deg,rgba(167,139,250,.28),rgba(167,139,250,.08));box-shadow:inset 0 0 0 1px rgba(167,139,250,.45);color:#fff}
+html.pnl50-acik .adm .side .nav:not(.on):hover{background:rgba(255,255,255,.06)}
+html.pnl50-acik .adm .side .store-chip{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+html.pnl50-acik .adm .side .btn.sky,html.pnl50-acik .adm .sfoot .btn.sky{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border-color:transparent;box-shadow:0 10px 26px -12px #7c3aed}
+html.pnl50-acik .adm .side .btn.ghostw{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#fff}
+html.pnl50-acik .adm .navs .nav{position:relative;z-index:1}
+html.pnl50-acik .adm .side .navs:has(.ng42.on) .nav.on{background:transparent;box-shadow:none}
+html.pnl50-acik .adm .side .nav .ic{transition:transform .3s cubic-bezier(.16,.84,.24,1)}
+html.pnl50-acik .adm .side .nav:hover .ic{transform:translateX(2px) scale(1.08)}
+html.pnl50-acik .adm .side .nav.on .ic{color:#c4b5fd}
+@media (max-width:760px){html.pnl50-acik .adm .side{margin:0;border-radius:0;height:auto;top:0}}
 /* ===== v53 · Sade (ücretsiz tema) vitrin yenilemesi =====
    Yapı (HTML/JS) değişmez; yalnızca görünüm. Yalnızca Sade etkilenir (lay-vertical + card-flat; Lina card-shadow olduğu için dışarıda kalır). */
 .sf.lay-vertical.card-flat .wrapx.narrow{max-width:1180px;padding-inline:clamp(16px,4vw,44px)}
