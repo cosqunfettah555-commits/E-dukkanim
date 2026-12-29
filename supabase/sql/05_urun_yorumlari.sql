@@ -1,9 +1,8 @@
 -- e-Dükkanım · ürün yorumları (yalnızca teslim edilmiş siparişi olan müşteriler)
 -- ÇALIŞTIRMA: Supabase SQL Editor'da, bir kez. Bu dosya otomatik uygulanmaz.
 --
--- ÖNEMLİ: _yorum_uygun() fonksiyonu şu an her zaman FALSE döner. Yani sipariş doğrulaması
--- henüz tanımlanmadığı için hiç yorum kabul edilmez (güvenli varsayılan). Sipariş kaydının
--- gerçek alan adları doğrulandıktan sonra o fonksiyonun gövdesi doldurulacak.
+-- Kural: sipariş durumu 'teslim' olmalı ve ürün (pid) siparişin items dizisinde bulunmalı.
+-- Sipariş alanları (orders.status sütunu, orders.data->'items'[].pid) canlı veriden doğrulandı.
 
 -- ---------- tablo ----------
 create table if not exists public.product_reviews (
@@ -29,12 +28,17 @@ revoke all on public.product_reviews from anon, authenticated;
 insert into storage.buckets (id, name, public) values ('yorumlar', 'yorumlar', true)
 on conflict (id) do update set public = true;
 
--- ---------- uygunluk kuralı (DOLDURULACAK) ----------
--- Gerçek kriter: sipariş bu müşteriye ait mi, teslim edilmiş mi, ürün bu siparişte var mı.
--- Sipariş kaydının alan adları doğrulanana kadar kapalıdır.
+-- ---------- uygunluk kuralı ----------
+-- Sipariş teslim edilmiş olmalı ve ürün (items[].pid) bu siparişte bulunmalı.
+-- Sipariş sahipliği musteri_yorum_ekle içinde ayrıca denetlenir.
 create or replace function public._yorum_uygun(p_order public.orders, p_product text)
 returns boolean language sql stable as $$
-  select false;  -- TODO: orders.data içindeki durum ve kalem alanlarına göre doldurulacak
+  select p_order.status = 'teslim'
+     and exists (
+       select 1
+       from jsonb_array_elements(coalesce(p_order.data -> 'items', '[]'::jsonb)) as it
+       where it ->> 'pid' = p_product
+     );
 $$;
 
 -- ---------- müşteri yorum ekler ----------
