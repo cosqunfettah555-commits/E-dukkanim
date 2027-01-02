@@ -3604,10 +3604,10 @@ ${S.length>1?`<button class="slnav pv" data-act="slnav" data-v="-1" aria-label="
 function slGo(i){const el=$('#slt');if(!el)return;const n=el.children.length;i=((i%n)+n)%n;el.scrollTo({left:i*el.clientWidth,behavior:RM.matches?'auto':'smooth'})}
 const slIdx=()=>{const el=$('#slt');return el?Math.round(el.scrollLeft/Math.max(1,el.clientWidth)):0};
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
-function bindSlider(){const el=$('#slt');if(!el)return;el.addEventListener('scroll',()=>{const i=slIdx();$$('#app .dots button').forEach((b,k)=>b.classList.toggle('on',k===i))},{passive:true});
+function bindSlider(){const el=$('#slt');if(!el)return;if(ui.slIO)ui.slIO.disconnect();if('IntersectionObserver' in window){ui.slIO=new IntersectionObserver(([e])=>{ui.slVisible=e.isIntersecting},{threshold:.5});ui.slIO.observe(el)}if(!window.__slScrollOn){window.__slScrollOn=1;window.addEventListener('scroll',()=>{ui.scrollAt=Date.now()},{passive:true})}el.addEventListener('scroll',()=>{const i=slIdx();$$('#app .dots button').forEach((b,k)=>b.classList.toggle('on',k===i))},{passive:true});
  el.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();slGo(slIdx()+1)}if(e.key==='ArrowLeft'){e.preventDefault();slGo(slIdx()-1)}});
  const sl=el.parentElement;sl.addEventListener('mouseenter',()=>ui.slHold=true);sl.addEventListener('mouseleave',()=>ui.slHold=false);sl.addEventListener('focusin',()=>ui.slHold=true);sl.addEventListener('focusout',()=>ui.slHold=false)}
-setInterval(()=>{const el=$('#slt');if(!el||ui.slHold||RM.matches||$('#modal').innerHTML||el.children.length<2||document.hidden)return;slGo(slIdx()+1)},5500);
+setInterval(()=>{const el=$('#slt');if(!el||ui.slHold||RM.matches||$('#modal').innerHTML||el.children.length<2||document.hidden||Date.now()-(ui.scrollAt||0)<1200||ui.slVisible===false)return;slGo(slIdx()+1)},5500);
 /* liste ve filtreler */
 const SIZES=['XS','S','M','L','XL','XXL','3XL'];
 const newF=()=>({brands:[],colors:[],sizes:[],attrs:{},min:'',max:'',stock:false,camp:false,flag:''});
@@ -3708,7 +3708,7 @@ function waBtn(t,prev){const w=t.site.wa;if(!w||!w.on||!w.phone)return '';const 
  return prev?`<span class="wa">${inner}</span>`:`<a class="wa" href="https://wa.me/${n}?text=${encodeURIComponent(w.msg||'')}" target="_blank" rel="noopener" aria-label="WhatsApp destek hattı +${n}">${inner}</a>`}
 function orderCard(t,o){const H=k=>(o.history||[]).find(h=>h.s===k)?.at;const st=['yeni','odendi','hazir','kargo','teslim'];const idx=st.indexOf(o.status);
  return `<div class="sec"><div class="row between"><div><b>${esc(o.no)}</b> <small class="mute">${fdt(o.date)}</small></div>${spill(o.status)}</div>
-<ol class="tl">${[['yeni','Sipariş alındı'],['odendi','Ödeme onaylandı'],['hazir','Hazırlanıyor'],['kargo','Kargoya verildi'],['teslim','Teslim edildi']].map(([k,n],i)=>`<li class="${o.status!=='iptal'&&i<=idx?'on':''}">${n}${H(k)?`<small>${fdt(H(k))}</small>`:''}</li>`).join('')}</ol>
+<ol class="tl">${[['odendi','Alındı'],['hazir','Hazırlanıyor'],['kargo','Kargoya verildi'],['teslim','Teslim edildi']].map(([k,n],i)=>`<li class="${o.status!=='iptal'&&i+1<=idx?'on':''}">${n}${H(k)?`<small>${fdt(H(k))}</small>`:''}</li>`).join('')}</ol>
 <div class="sm">${o.items.map(i=>`${esc(i.name)} (${esc(i.key||'Standart')}) × ${i.qty}`).join(' · ')}</div>
 <div class="row between sm"><span>${IC.truck.replace('class="ic"','class="ic" style="width:18px;vertical-align:-4px"')} ${o.cargo.tracking?`${esc(o.cargo.provider)} · Takip no <b>${esc(o.cargo.tracking)}</b>`:o.status==='iptal'?'Sipariş iptal edildi.':'Kargoya verildiğinde takip numarası burada görünür.'}</span><b>${tl(o.total)}</b></div>
 <details class="bdet"><summary class="sm">Fatura bilgileri · ${o.billing.type==='kurumsal'?'Kurumsal':'Bireysel'}</summary>${billHTML(o)}</details><div class="row"><button class="pbtn alt" data-act="ordpdf" data-c="1" data-v="${o.id}">${IC.doc.replace('class="ic"','class="ic" style="width:16px;vertical-align:-3px"')} Sipariş formu (PDF)</button>${o.invoice||o.status==='yeni'?`${o.invoice?`<button class="pbtn alt" data-act="oinvv" data-v="${o.id}">${esc(o.invoice.type)} faturayı görüntüle</button>`:''}${o.status==='yeni'?`<button class="pbtn alt" data-act="ccancel" data-v="${o.id}">Siparişi iptal et</button>`:''}`:''}</div></div>`}
