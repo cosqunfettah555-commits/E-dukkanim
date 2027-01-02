@@ -122,7 +122,24 @@ returns jsonb language sql stable security definer set search_path = public as $
   where r.store_id = p_store and r.product_id = p_product and r.status = 'yayinda';
 $$;
 
+-- ---------- müşterinin kendi yorumları (sipariş ekranında "Değerlendirdiniz" durumu için) ----------
+create or replace function public.musteri_yorumlari(p_ticket text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  s public.store_sessions;
+begin
+  s := public._bilet(p_ticket);
+  return coalesce((
+    select jsonb_agg(jsonb_build_object('order_id', r.order_id, 'product_id', r.product_id, 'rating', r.rating)
+                     order by r.created_at desc)
+    from public.product_reviews r
+    where r.store_id = s.store_id and r.customer_user = s.user_id
+  ), '[]'::jsonb);
+end $$;
+
 -- ---------- yetkiler ----------
+revoke all on function public.musteri_yorumlari(text) from public;
+grant execute on function public.musteri_yorumlari(text) to anon, authenticated;
 revoke all on function public.musteri_yorum_ekle(text, uuid, text, int, text, text) from public;
 grant execute on function public.musteri_yorum_ekle(text, uuid, text, int, text, text) to anon, authenticated;
 revoke all on function public.urun_puanlari(uuid) from public;
