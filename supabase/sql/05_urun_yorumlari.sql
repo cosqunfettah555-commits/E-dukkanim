@@ -101,9 +101,32 @@ returns jsonb language sql stable security definer set search_path = public as $
   ) x;
 $$;
 
+-- ---------- mağaza vitrini: ürünün onaylı yorumları (ad kısaltılır, sipariş no verilmez) ----------
+create or replace function public._kisa_ad(p_ad text)
+returns text language sql immutable as $$
+  select case
+    when nullif(btrim(coalesce(p_ad,'')),'') is null then 'Müşteri'
+    when position(' ' in btrim(p_ad)) = 0 then btrim(p_ad)
+    else split_part(btrim(p_ad),' ',1) || ' ' || left(split_part(btrim(p_ad),' ',2),1) || '.'
+  end;
+$$;
+
+create or replace function public.urun_yorumlari(p_store uuid, p_product text)
+returns jsonb language sql stable security definer set search_path = public as $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', r.id, 'rating', r.rating, 'body', r.body, 'photo', r.photo_path,
+      'at', r.created_at, 'name', public._kisa_ad(o.data->'customer'->>'name'))
+    order by r.created_at desc), '[]'::jsonb)
+  from public.product_reviews r
+  left join public.orders o on o.id = r.order_id
+  where r.store_id = p_store and r.product_id = p_product and r.status = 'yayinda';
+$$;
+
 -- ---------- yetkiler ----------
 revoke all on function public.musteri_yorum_ekle(text, uuid, text, int, text, text) from public;
 grant execute on function public.musteri_yorum_ekle(text, uuid, text, int, text, text) to anon, authenticated;
 revoke all on function public.urun_puanlari(uuid) from public;
 grant execute on function public.urun_puanlari(uuid) to anon, authenticated;
 revoke all on function public._yorum_uygun(public.orders, text) from public, anon, authenticated;
+revoke all on function public.urun_yorumlari(uuid, text) from public;
+grant execute on function public.urun_yorumlari(uuid, text) to anon, authenticated;
