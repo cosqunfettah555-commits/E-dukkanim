@@ -219,7 +219,9 @@ pre.xml{background:#0a2540;color:#d8ecff;padding:14px;border-radius:12px;font-si
 .hdr-center .hd{flex-wrap:wrap;justify-content:center}.hdr-center .logo{order:-1;width:100%;justify-content:center;font-size:30px}.hdr-center .hacts{margin-left:0}.hdr-center .cats{justify-content:center}
 .wrapx{padding:0 max(4vw,16px) 48px}.wrapx.narrow{max-width:900px;margin:0 auto}
 .sl{position:relative;margin-top:18px;border-radius:var(--r);overflow:hidden}
-.slt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;outline-offset:-3px}.slt::-webkit-scrollbar{display:none}
+.slt{display:flex;overflow-x:hidden;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;outline-offset:-3px}.slt::-webkit-scrollbar{display:none}
+@media (pointer:coarse){.slt{overflow-x:auto}}
+.slt .slide{box-sizing:border-box;min-width:0}
 .slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:28px;min-height:320px;padding:44px clamp(24px,6cqi,72px) 60px}
 .slide h2{font-size:clamp(28px,5cqi,48px);font-weight:700;line-height:1.05;margin:0 0 10px;max-width:18ch;letter-spacing:-.01em}.slide p{font-size:17px;opacity:.92;max-width:44ch;margin:0 0 18px}
 .sf .slide .pbtn{background:#fff;color:#111}
