@@ -3754,7 +3754,7 @@ function setFav(href){let l=$('link[rel="icon"]');if(!l){l=document.createElemen
 function setMeta(s){let m=$('meta[name="description"]');if(!m){m=document.createElement('meta');m.name='description';document.head.appendChild(m)}m.content=s}
 function setTitle(){const v=view(),t=T();const sv=ui.sf.view;const p=v==='magaza'&&t&&sv==='product'?t.products.find(x=>x.id===ui.sf.pid):null;
  document.title=v==='yonetici'?'Süper yönetici · '+SN():v==='panel'&&t?`${t.theme.logoText} · Yönetim`:p?(p.metaTitle||`${p.name} | ${t.theme.logoText}`):v==='magaza'&&t?(sv==='account'?'Hesabım | ':sv==='checkout'?'Ödeme | ':sv==='list'?'Ürünler | ':'')+t.theme.logoText:v==='kayit'?'Mağaza aç · '+SN():SN()+' · Vergi mükelleflerine e-ticaret altyapısı';
- setFav(v==='magaza'&&t?favFor(t):PFAV);setMeta(p?(p.metaDesc||String(p.desc).slice(0,155)):v==='magaza'&&t?`${t.theme.logoText} – ${t.company.title} online mağazası. Faturalı ve güvenli alışveriş.`:'Vergi mükellefi işletmeler için çok kiracılı e-ticaret altyapısı.')}
+ setFav(v==='magaza'&&t?favFor(t):'/favicon-192.png');setMeta(p?(p.metaDesc||String(p.desc).slice(0,155)):v==='magaza'&&t?`${t.theme.logoText} – ${t.company.title} online mağazası. Faturalı ve güvenli alışveriş.`:'Vergi mükellefi işletmeler için çok kiracılı e-ticaret altyapısı.')}
 function render(){const v=view(),t=T();if(v==='kayit'&&ui.w.created&&ui.last!=='kayit')ui.w=newDraft();let html;
  if(v==='yonetici')html=vSA();else if((v==='panel'||v==='magaza')&&!t)html=vHome();else html=v==='kayit'?vWizard():v==='panel'?vAdmin(t):v==='magaza'?vStore(t):vHome();
  if(v==='magaza'&&t&&ui.last!=='magaza'){const k=dkey(Date.now());t.stats.views[k]=(t.stats.views[k]||0)+1;save()}
